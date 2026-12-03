@@ -161,6 +161,8 @@
   .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .foot-links{display:flex;gap:20px;flex-wrap:wrap}
   .foot-links a{color:var(--muted)} .foot-links a:hover{color:var(--text)}
+  .skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--gold);color:#1C1C1E;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+  .skip:focus{top:16px}
 
   /* Rustig binnenkomen bij het scrollen; niet bij "minder beweging". */
   .rv{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
@@ -169,6 +171,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
 
 <nav><div class="wrap nav-in">
   <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
@@ -177,6 +180,7 @@
   </div>
   <a class="btn small" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Doe mee met de bèta</a>
 </div></nav>
+<main id="inhoud">
 
 <header><div class="wrap hero">
   <div>
@@ -279,7 +283,7 @@
       <p class="compare">Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, geen offline.</p>
     </div>
   </div>
-  <p class="sec-lead rv">Tijdens de bèta betaal je niets en zijn er geen betaalgegevens nodig.</p>
+  <p class="sec-lead rv">Tijdens de bèta betaal je niets en zijn er geen betaalgegevens nodig. Het abonnement loopt via Google Play; opzeggen en terugbetaling staan in de <a href="/voorwaarden.html">gebruiksvoorwaarden</a>.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -287,8 +291,8 @@
   <h2 class="rv">Eerlijke antwoorden</h2>
   <div style="max-width:760px;margin-top:32px;border-top:1px solid var(--line)">
     <details class="rv"><summary>Werkt FABE echt zonder internet?</summary><p>Ja, volledig. FABE is lokaal-eerst gebouwd: alles staat op je eigen telefoon en de app heeft geen verbinding nodig om te werken. Zodra er weer bereik is, synchroniseert alles vanzelf naar je beveiligde cloudback-up.</p></details>
-    <details class="rv"><summary>Van wie zijn mijn gegevens?</summary><p>Van jou. Je administratie staat op je eigen toestel en, met een account, versleuteld op servers in de EU (Frankfurt). Wij verkopen geen gegevens, tonen geen advertenties en gebruiken geen tracking. Stap je eruit, dan neem je alles mee via de export.</p></details>
-    <details class="rv"><summary>Kan ik maandelijks opzeggen?</summary><p>Met het maandplan wel: je zegt per maand op, zonder opzegtermijn-trucs. Het jaarplan loopt per jaar. En tijdens de bèta betaal je helemaal niets.</p></details>
+    <details class="rv"><summary>Van wie zijn mijn gegevens?</summary><p>Van jou. Je administratie staat op je eigen toestel en, met een account, versleuteld op servers in de EU (Frankfurt). Wij verkopen geen gegevens, tonen geen advertenties en gebruiken geen tracking of cookies (zie <a href="/cookies.html">Cookies</a>). Stap je eruit, dan neem je alles mee via de export.</p></details>
+    <details class="rv"><summary>Kan ik maandelijks opzeggen?</summary><p>Met het maandplan wel: je zegt per maand op, zonder opzegtermijn-trucs. Het jaarplan loopt per jaar. En tijdens de bèta betaal je helemaal niets. Opzeggen en terugbetaling staan in de <a href="/voorwaarden.html">gebruiksvoorwaarden</a>.</p></details>
     <details class="rv"><summary>Is er een iPhone-versie?</summary><p>FABE start op Android; een iPhone-versie staat op de planning. Laat via <a href="mailto:info@getfabe.com">info@getfabe.com</a> weten dat je interesse hebt. Dat bepaalt mee hoe snel hij er komt.</p></details>
     <details class="rv"><summary>Kent FABE btw-verlegging en Belgische én Nederlandse btw?</summary><p>Ja. FABE is voor de Benelux gebouwd, niet vertaald uit het Engels: btw-tarieven, btw-verlegging en documenten in het Nederlands en Frans zitten erin.</p></details>
     <details class="rv"><summary>Wat kost software voor vakmensen?</summary><p>FABE kost <strong>€&nbsp;20,65 per maand exclusief btw</strong> (€&nbsp;24,99 inclusief btw), of <strong>€&nbsp;206,53 per jaar exclusief btw</strong> (€&nbsp;249,90 inclusief btw, €&nbsp;49,98 minder dan 12 × €&nbsp;24,99), alles inbegrepen, zonder prijs per gebruiker en zonder limiet op klussen of facturen. Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, geen offline.</p></details>
@@ -301,12 +305,14 @@
 <div class="beta-band">
   <p class="sec-kicker">De bèta loopt</p>
   <h2>Test FABE gratis op je echte klussen</h2>
-  <p class="sec-lead">Een handvol vakmensen test FABE nu op echte werven. Doe mee, betaal niets, en bepaal mee hoe de app wordt.</p>
+  <p class="sec-lead">De bèta staat open voor vakmensen die FABE op hun echte klussen willen testen. Doe mee, betaal niets, en bepaal mee hoe de app wordt.</p>
   <div class="cta-row" style="justify-content:center">
     <a class="btn" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Mail info@getfabe.com</a>
     <a class="btn ghost" href="tel:+31659143689">Bel of app me</a>
   </div>
 </div>
+
+</main>
 
 <footer><div class="wrap foot-in">
   <div>
@@ -316,6 +322,7 @@
   <div class="foot-links">
     <a href="/privacy.html">Privacybeleid</a>
     <a href="/voorwaarden.html">Gebruiksvoorwaarden</a>
+    <a href="/cookies.html">Cookies</a>
     <a href="/account-verwijderen.html">Account verwijderen</a>
     <a href="mailto:info@getfabe.com">info@getfabe.com</a>
     <a href="tel:+31659143689">Bellen</a>

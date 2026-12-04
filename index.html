@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#222224">
 <meta name="color-scheme" content="dark">
-<title>FABE — Werkt zonder bereik. € 20,65 per maand, alles erin.</title>
+<title>FABE — Klussen, offertes en facturen op je telefoon. Ook zonder bereik.</title>
 <link rel="canonical" href="https://getfabe.com/">
 <meta name="description" content="FABE werkt op de werf, ook zonder bereik: planning, offertes, facturen, foto's en getekende werkbonnen in één app voor de vakman met een eigen zaak in België en Nederland. €&nbsp;20,65 per maand excl. btw (€&nbsp;24,99 incl.), alles erin.">
 <meta property="og:title" content="FABE — Fix And Build Everywhere">
@@ -45,7 +45,7 @@
   .nav-links a{color:var(--muted)}
   .btn{display:inline-flex;align-items:center;min-height:48px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:12px 24px;border-radius:var(--r-md);transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease-out);-webkit-user-select:none;user-select:none}
   .btn:active{transform:scale(.97)}
-  .btn.small{min-height:40px;padding:8px 16px;font-size:.92rem}
+  .btn.small{min-height:40px;padding:8px 16px;font-size:.92rem;white-space:nowrap}
   .btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
   @media (hover:hover) and (pointer:fine){
     .nav-links a:hover{color:var(--text);text-decoration:none}
@@ -53,7 +53,8 @@
     .btn.ghost:hover{background:none;border-color:var(--muted)}
   }
   @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
-  @media(max-width:720px){.nav-links{display:none}}
+  /* Smal: alleen Prijs blijft, als tapdoel van 48 px. */
+  @media(max-width:720px){.nav-links a:not([href="#prijs"]){display:none}.nav-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px}}
 
   /* Openingsblok: de twee dingen die een vakman eerst wil weten. */
   header{border-bottom:1px solid var(--line)}
@@ -61,6 +62,8 @@
   .kicker{color:var(--muted);font-size:.95rem;margin-bottom:16px}
   h1{font-size:clamp(2.2rem,4.8vw,3.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;max-width:16ch}
   .lead{color:var(--muted);font-size:1.15rem;margin:24px 0 32px;max-width:52ch}
+  .prijsregel{font-size:1.15rem;font-weight:600;margin-top:16px}
+  .feit-noot{color:var(--muted);font-size:.9rem;margin-top:12px}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   /* Vier feiten: één rij als de tekstkolom breed genoeg is, anders 2 × 2 (nooit 3 + 1). */
   .feiten{display:grid;grid-template-columns:repeat(2,auto);gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);justify-content:start}
@@ -78,14 +81,15 @@
      wat erbij hoort, het toestel komt mee omhoog. CSS-animatie, zodat hij ook
      soepel loopt terwijl de pagina nog laadt; alles is meteen aan te tikken. */
   @keyframes op{from{opacity:0;transform:translateY(var(--op,12px))}to{opacity:1;transform:none}}
-  .hero .kicker,.hero h1,.hero .lead,.hero .cta-row,.hero .feiten,.toestel{animation:op .56s var(--ease-out) both}
+  .hero .kicker,.hero h1,.hero .prijsregel,.hero .lead,.hero .cta-row,.hero .feiten,.hero .feit-noot,.toestel{animation:op .56s var(--ease-out) both}
   .hero .kicker{--op:6px}
   .hero h1{animation-delay:40ms}
+  .hero .prijsregel{--op:6px;animation-delay:75ms}
   .hero .lead{--op:8px;animation-delay:110ms}
   .hero .cta-row{--op:6px;animation-delay:160ms}
-  .hero .feiten{--op:0px;animation-delay:220ms}
+  .hero .feiten,.hero .feit-noot{--op:0px;animation-delay:220ms}
   .toestel{--op:20px;animation-duration:.7s;animation-delay:90ms}
-  @media (prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .lead,.hero .cta-row,.hero .feiten,.toestel{animation:none}}
+  @media (prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .prijsregel,.hero .lead,.hero .cta-row,.hero .feiten,.hero .feit-noot,.toestel{animation:none}}
 
   /* Secties */
   section{padding:80px 0;border-bottom:1px solid var(--line)}
@@ -178,15 +182,16 @@
   <div class="nav-links">
     <a href="#schermen">De app</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a>
   </div>
-  <a class="btn small" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Doe mee met de bèta</a>
+  <a class="btn small" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Meedoen</a>
 </div></nav>
 <main id="inhoud">
 
 <header><div class="wrap hero">
   <div>
     <p class="kicker">Voor de vakman met een eigen zaak in België en Nederland</p>
-    <h1>Werkt zonder bereik. <span class="num">€&nbsp;20,65</span> per maand, alles erin.</h1>
-    <p class="lead">Planning, offertes, facturen, foto's en getekende werkbonnen in één app. Alles staat op je telefoon, dus in de kelder of de kruipruimte werkt FABE gewoon door en synchroniseert zodra je weer bereik hebt.</p>
+    <h1>Klussen, offertes en facturen op je telefoon. Ook zonder bereik.</h1>
+    <p class="prijsregel"><span class="num">€&nbsp;20,65</span> per maand excl. btw (<span class="num">€&nbsp;24,99</span> incl.), alles erin.</p>
+    <p class="lead">Ook planning, foto's en getekende werkbonnen. In de kelder werkt FABE gewoon door en synchroniseert zodra je weer bereik hebt.</p>
     <div class="cta-row">
       <a class="btn" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Gratis meedoen met de bèta</a>
       <a class="btn ghost" href="#schermen">Bekijk de app</a>
@@ -195,8 +200,9 @@
       <div><dt>Prijs incl. btw</dt><dd class="num">€&nbsp;24,99 / maand</dd></div>
       <div><dt>Jaarprijs incl. btw</dt><dd class="num">€&nbsp;249,90 / jaar</dd></div>
       <div><dt>Offline</dt><dd>Volledig</dd></div>
-      <div><dt>Looptijd</dt><dd>Maand of jaar</dd></div>
+      <div><dt>Voor</dt><dd>Android</dd></div>
     </dl>
+    <p class="feit-noot">iPhone volgt: <a href="mailto:info@getfabe.com?subject=FABE%20op%20iPhone">laat het weten</a>.</p>
   </div>
   <div class="toestel"><picture><source type="image/webp" srcset="img/vandaag-600.webp 600w, img/vandaag-900.webp 900w" sizes="(max-width:860px) 260px, 300px"><img src="img/vandaag.png" width="1080" height="1920" fetchpriority="high" alt="Het scherm Vandaag in FABE: de klussen van vandaag met tijd en status, en wat er nog moet gebeuren."></picture></div>
 </div></header>

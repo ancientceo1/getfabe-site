@@ -5,324 +5,440 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#222224">
 <meta name="color-scheme" content="dark">
-<title>FABE — Klussen, offertes en facturen op je telefoon. Ook zonder bereik.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='16' fill='%23B5862A'/%3E%3Cpath d='M20 38 L31 49 L52 24' fill='none' stroke='%231C1C1E' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>FABE — Klussen, offertes en facturen op je telefoon. Ook zonder bereik</title>
 <link rel="canonical" href="https://getfabe.com/">
 <meta name="description" content="FABE werkt op de werf, ook zonder bereik: planning, offertes, facturen, foto's en getekende werkbonnen in één app voor de vakman met een eigen zaak in België en Nederland. €&nbsp;20,65 per maand excl. btw (€&nbsp;24,99 incl.), alles erin.">
-<meta property="og:title" content="FABE — Fix And Build Everywhere">
+<meta property="og:title" content="FABE — Klussen, offertes en facturen op je telefoon. Ook zonder bereik">
 <meta property="og:description" content="Werkt zonder bereik. €&nbsp;20,65 per maand excl. btw, alles erin. Voor de vakman met een eigen zaak in BE/NL.">
 <style>
-  /* Dezelfde kleuren als de app (src/theme/colors.ts, docs/KLEUR.md), met
-     dezelfde afspraak: goud is alleen voor wat je kunt aanklikken. Een vinkje,
-     een pictogram of een prijs is informatie en staat in wit of grijs. */
+  /* Kleuren uit de app (src/theme/colors.ts, docs/KLEUR.md): goud alleen voor
+     wat je kunt aantikken; een rand alleen om iets aantikbaars. */
   :root{
     --bg:#222224; --surface:#323235; --surface-alt:#2A2A2C; --line:#48484C;
-    --gold:#B5862A; --on-gold:#1C1C1E; --text:#EEEEEE; --muted:#ADADB0;
+    --gold:#B5862A; --gold-hover:#C4943A; --on-gold:#1C1C1E; --text:#EEEEEE; --muted:#ADADB0;
     --info:#4C8BF5; --success:#4CAF50;
     --r-sm:8px; --r-md:12px; --r-lg:16px;
+    --ease-out:cubic-bezier(.23,1,.32,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  /* Beweging: één curve voor alles (sterke ease-out), kort. Een telefoon
-     zonder muis krijgt geen hover, wel een indruk-reactie op de knop. */
-  :root{--ease-out:cubic-bezier(.23,1,.32,1)}
   html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  a,.btn,summary{touch-action:manipulation}
-  body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
+  body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px;overflow-wrap:break-word}
   a{color:var(--gold);text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a,button,summary{touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:var(--r-sm)}
   @media (hover:hover) and (pointer:fine){a:hover{text-decoration:underline;text-underline-offset:3px}}
-  a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:var(--r-sm)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .num{font-variant-numeric:tabular-nums}
-  picture{display:block}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* Navigatie */
-  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:24px;height:64px}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:3px;color:var(--text);font-size:1.1rem}
-  .mark{width:32px;height:32px;background:var(--gold);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
-  .mark svg{width:20px;height:20px}
-  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:.95rem}
-  .nav-links a{color:var(--muted)}
-  .btn{display:inline-flex;align-items:center;min-height:48px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:12px 24px;border-radius:var(--r-md);transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease-out);-webkit-user-select:none;user-select:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:var(--gold);color:var(--on-gold);font-weight:700;padding:12px 22px;border-radius:var(--r-md);transition:background-color .15s ease,border-color .15s ease,transform .12s var(--ease-out);-webkit-user-select:none;user-select:none;text-align:center}
   .btn:active{transform:scale(.97)}
-  .btn.small{min-height:40px;padding:8px 16px;font-size:.92rem;white-space:nowrap}
   .btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+  .btn svg{width:20px;height:20px;flex:none}
   @media (hover:hover) and (pointer:fine){
-    .nav-links a:hover{color:var(--text);text-decoration:none}
-    .btn:hover{background:#C4943A;text-decoration:none}
+    .btn:hover{background:var(--gold-hover);text-decoration:none}
     .btn.ghost:hover{background:none;border-color:var(--muted)}
   }
-  @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
-  /* Smal: alleen Prijs blijft, als tapdoel van 48 px. */
-  @media(max-width:720px){.nav-links a:not([href="#prijs"]){display:none}.nav-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px}}
 
-  /* Openingsblok: de twee dingen die een vakman eerst wil weten. */
+  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--text);font-size:1.1rem}
+  .mark{width:32px;height:32px;background:var(--gold);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex:none}
+  .mark svg{width:20px;height:20px}
+  .nav-links{display:flex;margin-left:auto;font-size:.95rem}
+  .nav-links a{color:var(--muted);display:inline-flex;align-items:center;min-height:48px;padding:0 12px}
+  @media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--text);text-decoration:none}}
+  @media(max-width:720px){.nav-links a:not([href="#prijs"]){display:none}}
+  .nav-in .btn{padding:10px 18px;white-space:nowrap}
+
+  /* Openingsblok */
   header{border-bottom:1px solid var(--line)}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
   .kicker{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-  h1{font-size:clamp(2.2rem,4.8vw,3.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;max-width:16ch}
-  .lead{color:var(--muted);font-size:1.15rem;margin:24px 0 32px;max-width:52ch}
-  .prijsregel{font-size:1.15rem;font-weight:600;margin-top:16px}
-  .feit-noot{color:var(--muted);font-size:.9rem;margin-top:12px}
+  h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.1;font-weight:700;max-width:17ch}
+  .prijsregel{font-size:1.12rem;font-weight:600;margin-top:20px}
+  .lead{color:var(--muted);font-size:1.1rem;margin:16px 0 28px;max-width:50ch}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  /* Vier feiten: één rij als de tekstkolom breed genoeg is, anders 2 × 2 (nooit 3 + 1). */
-  .feiten{display:grid;grid-template-columns:repeat(2,auto);gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);justify-content:start}
-  .feiten dt{color:var(--muted);font-size:.85rem;white-space:nowrap}
-  .feiten dd{font-weight:700;font-size:1.05rem;white-space:nowrap}
-  @media(min-width:640px) and (max-width:860px),(min-width:1100px){.feiten{grid-template-columns:repeat(4,auto);gap:8px 28px}}
-  @media(max-width:560px){.feiten{grid-template-columns:1fr 1fr}}
+  .feiten{display:grid;grid-template-columns:repeat(2,auto);gap:12px 32px;margin-top:36px;justify-content:start}
+  .feiten dt{color:var(--muted);font-size:.85rem}
+  .feiten dd{font-weight:700;font-size:1.02rem}
+  @media(min-width:1100px){.feiten{grid-template-columns:repeat(4,auto);gap:8px 28px}}
+  .feit-noot{color:var(--muted);font-size:.9rem;margin-top:12px}
+  .feit-noot a{display:inline-flex;align-items:center;min-height:48px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:56px}}
 
-  /* Toestel: een echte schermafdruk in een eenvoudige rand. */
-  .toestel{justify-self:center;width:300px;border:1px solid var(--line);border-radius:36px;padding:10px;background:#161618}
-  .toestel img{display:block;width:100%;height:auto;border-radius:28px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}.toestel{width:260px}}
+  /* Openingsblok: een telefoon die je doortikt. */
+  .demo{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:320px}
+  .toestel{width:300px;max-width:100%;border:1px solid var(--line);border-radius:38px;padding:10px;background:#161618}
+  .scherm{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#2A2A2C}
+  .laag{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease-out),transform .28s var(--ease-out),visibility 0s linear .28s;transform:translateX(16px)}
+  .laag.terug{transform:translateX(-16px)}
+  .laag.aan{opacity:1;visibility:visible;transform:none;transition:opacity .28s var(--ease-out),transform .28s var(--ease-out),visibility 0s}
+  .laag img{display:block;width:100%;height:100%;object-fit:cover}
+  .tik{position:absolute;border-radius:12px}
+  .tik:focus-visible{outline-offset:-2px}
+  /* Hint: alleen opacity, zodat de compositor het doet en er niets opnieuw geschilderd wordt. */
+  .tik::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--gold);opacity:0}
+  .laag.aan .tik.hint::after{animation:hint 1.6s var(--ease-out) .9s 2}
+  @keyframes hint{40%{opacity:.9}100%{opacity:0}}
+  .stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;list-style:none}
+  .stappen button{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--r-md);font-size:.86rem;color:var(--text);padding:0 4px}
+  .stappen button[aria-current="step"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+  .demo-noot{color:var(--muted);font-size:.88rem;text-align:center;min-height:2.8em}
 
-  /* Binnenkomst van het openingsblok, één keer per bezoek: de kop eerst, dan
-     wat erbij hoort, het toestel komt mee omhoog. CSS-animatie, zodat hij ook
-     soepel loopt terwijl de pagina nog laadt; alles is meteen aan te tikken. */
-  @keyframes op{from{opacity:0;transform:translateY(var(--op,12px))}to{opacity:1;transform:none}}
-  .hero .kicker,.hero h1,.hero .prijsregel,.hero .lead,.hero .cta-row,.hero .feiten,.hero .feit-noot,.toestel{animation:op .56s var(--ease-out) both}
-  .hero .kicker{--op:6px}
-  .hero h1{animation-delay:40ms}
-  .hero .prijsregel{--op:6px;animation-delay:75ms}
-  .hero .lead{--op:8px;animation-delay:110ms}
-  .hero .cta-row{--op:6px;animation-delay:160ms}
-  .hero .feiten,.hero .feit-noot{--op:0px;animation-delay:220ms}
-  .toestel{--op:20px;animation-duration:.7s;animation-delay:90ms}
-  @media (prefers-reduced-motion:reduce){.hero .kicker,.hero h1,.hero .prijsregel,.hero .lead,.hero .cta-row,.hero .feiten,.hero .feit-noot,.toestel{animation:none}}
+  /* Het factuurscherm in de telefoon is in HTML nagebouwd (geen schermafdruk). */
+  .fs{position:absolute;inset:0;display:flex;flex-direction:column;background:#222224;font-size:12px;line-height:1.4;color:var(--text)}
+  .fs-status{height:5.5%;flex:none}
+  .fs-kop{height:8%;flex:none;display:flex;align-items:center;justify-content:center;background:#323235;font-weight:700;font-size:14px;position:relative}
+  .fs-kop svg{position:absolute;left:10px;width:16px;height:16px}
+  .fs-in{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .fs-titel{font-weight:700;font-size:15px}
+  .fs-sub{color:var(--muted)}
+  .fs-qr{min-height:40px;border:1px solid var(--line);border-radius:12px;color:var(--text);font-weight:600;font-size:13px;width:100%}
+  .fs-sec{color:var(--muted);font-size:11px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+  .fs-regels{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .fs-regels li,.fs-som div{display:flex;justify-content:space-between;gap:8px}
+  .fs-regels span:last-child,.fs-som span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fs-som{display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted)}
+  .fs-som .tot{color:var(--text);font-weight:700;font-size:14px}
+  .fs-knop{margin-top:auto;min-height:44px;border-radius:12px;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;width:100%;display:flex;align-items:center;justify-content:center}
+
+  /* Zonder bereik: het filmpje naast de tekst. */
+  .zb{display:grid;grid-template-columns:1fr minmax(0,360px);gap:56px;align-items:center}
+  @media(max-width:900px){.zb{grid-template-columns:1fr;gap:32px}}
+  .zb-lijst{margin-top:20px;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+  .zb-lijst li{display:flex;gap:10px;align-items:flex-start}
+  .zb-lijst svg{width:18px;height:18px;flex:none;margin-top:4px}
+  .film{justify-self:center;width:100%;max-width:360px}
+  .film-kader{position:relative;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:#1C1C1E}
+  .film video,.film img{display:block;width:100%;height:100%;object-fit:cover}
+  .film-knop{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}
+  .film-knop button{min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);white-space:nowrap}
 
   /* Secties */
   section{padding:80px 0;border-bottom:1px solid var(--line)}
-  .sec-kicker{color:var(--muted);font-size:.85rem;letter-spacing:.12em;font-weight:600;text-transform:uppercase;margin-bottom:12px}
-  h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.01em;line-height:1.2;max-width:24ch}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.2;max-width:24ch}
   .sec-lead{color:var(--muted);margin-top:16px;max-width:62ch}
   .sec-lead b{color:var(--text);font-weight:600}
+  h3{font-size:1.05rem;line-height:1.35;margin-bottom:6px}
 
-  /* Schermen uit de app */
-  .schermen{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-  .schermen figure{margin:0}
-  .schermen img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-lg);transition:transform .2s var(--ease-out),border-color .2s ease}
-  /* De drie schermen komen kort na elkaar binnen (golf, geen rij). */
-  .schermen .rv:nth-child(2){transition-delay:70ms}
-  .schermen .rv:nth-child(3){transition-delay:120ms}
-  @media (hover:hover) and (pointer:fine){.schermen figure:hover img{transform:translateY(-4px);border-color:var(--muted)}}
-  .schermen figcaption{color:var(--muted);font-size:.92rem;margin-top:12px}
-  .schermen figcaption b{color:var(--text);display:block;font-weight:600}
-  @media(max-width:860px){.schermen{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.schermen{grid-template-columns:1fr}}
+  /* Kies je vak */
+  .vakken{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px}
+  @media(max-width:600px){.vakken{grid-template-columns:1fr 1fr}}
+  .vakken button{min-height:48px;border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;font-size:.95rem;line-height:1.25;text-align:center;transition:background-color .15s ease,border-color .15s ease}
+  .vakken button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+  @media (hover:hover) and (pointer:fine){.vakken button[aria-selected="false"]:hover{border-color:var(--muted)}}
+  .vb{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-top:24px}
+  @media(max-width:760px){.vb{grid-template-columns:1fr}}
+  .vb-blok{background:var(--surface);border-radius:var(--r-lg);padding:24px}
+  .vb-wat{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .vb-titel{font-size:1.25rem;font-weight:700;line-height:1.3}
+  .vb-klant{color:var(--muted);margin-top:4px}
+  .status{display:inline-block;margin-top:14px;background:var(--success);color:#1C1C1E;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
+  .vb-vast{margin-top:18px;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+  .vb-vast li{display:flex;gap:10px;align-items:flex-start}
+  .vb-vast svg{width:18px;height:18px;flex:none;margin-top:4px}
+  .fact{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:4px}
+  .fact th{color:var(--muted);font-weight:400;font-size:.85rem;text-align:left;padding:0 0 8px}
+  .fact td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+  .fact td small{display:block;color:var(--muted);font-size:.85rem}
+  .fact td+td,.fact th+th{text-align:right;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fact tfoot td{border-top:0;padding:4px 0;color:var(--muted)}
+  .fact tfoot tr:first-child td{border-top:1px solid var(--line);padding-top:12px}
+  .fact tfoot .tot td{color:var(--text);font-weight:700;font-size:1.1rem}
+  .vb-noot{color:var(--muted);font-size:.88rem;margin-top:16px;max-width:62ch}
+  .partijen{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:.85rem;color:var(--muted);margin-bottom:16px}
+  .partijen b{display:block;color:var(--text);font-weight:600}
+  .fact-clausule{font-size:.8rem;color:var(--muted);margin-top:12px}
 
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
-  .feat{background:var(--surface);border-radius:var(--r-lg);padding:24px}
-  .feat .ico{width:40px;height:40px;border-radius:var(--r-md);background:var(--surface-alt);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-  .feat .ico svg{width:22px;height:22px}
-  .feat h3{font-size:1.05rem;margin-bottom:8px;line-height:1.35}
-  .feat p{color:var(--muted);font-size:.95rem}
-  .nieuw{display:inline-block;margin-left:8px;vertical-align:2px;border:1px solid var(--line);color:var(--text);font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px}
+  /* Waarom FABE: lijst zonder kaders. */
+  .redenen{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-top:48px;list-style:none;max-width:880px}
+  @media(max-width:600px){.redenen{grid-template-columns:1fr;gap:28px}}
+  .redenen svg{width:24px;height:24px;margin-bottom:12px}
+  .redenen p{color:var(--muted);font-size:.96rem}
 
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;counter-reset:step;list-style:none}
-  @media(max-width:860px){.steps{grid-template-columns:1fr}}
-  .step{border-top:1px solid var(--line);padding-top:20px}
-  .step::before{counter-increment:step;content:counter(step);display:block;color:var(--muted);font-weight:700;font-size:.9rem;margin-bottom:8px;font-variant-numeric:tabular-nums}
-  .step h3{margin-bottom:8px;font-size:1.05rem}
-  .step p{color:var(--muted);font-size:.95rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;list-style:none}
+  @media(max-width:860px){.steps{grid-template-columns:1fr;gap:24px}}
+  .steps p{color:var(--muted);font-size:.96rem}
 
   /* Prijs */
-  .price-card{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
-  @media(max-width:860px){.price-card{grid-template-columns:1fr}}
-  .price-left{padding:40px 32px;border-right:1px solid var(--line)}
-  @media(max-width:860px){.price-left{border-right:none;border-bottom:1px solid var(--line)}}
-  .price-num{font-size:3.4rem;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .price-num small{display:block;margin-top:8px;line-height:1.3;font-size:1.05rem;color:var(--muted);font-weight:400;letter-spacing:0}
-  .price-excl{color:var(--text);font-size:.95rem;margin-top:12px}
-  .price-jaar{color:var(--muted);font-size:.95rem;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-  .price-sub{color:var(--muted);margin:12px 0 24px}
-  .price-right{padding:40px 32px}
+  .schakel{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .seg{display:inline-flex;background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--r-md);padding:3px}
+  .seg button{min-height:48px;padding:0 18px;border-radius:9px;color:var(--text);font-size:.95rem}
+  .seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);font-weight:700}
+  .prijs{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+  @media(max-width:860px){.prijs{grid-template-columns:1fr}}
+  .prijs-l{padding:36px 32px}
+  .prijs-r{padding:36px 32px;background:var(--surface-alt)}
+  @media(max-width:480px){.prijs-l,.prijs-r{padding:28px 20px}}
+  .bedrag{font-size:clamp(2.6rem,7vw,3.4rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .per{color:var(--muted);font-size:1.05rem;margin-top:10px}
+  .ander{font-size:.98rem;margin-top:12px}
+  .spaar{color:var(--muted);font-size:.95rem;margin-top:6px;min-height:1.6em}
+  .prijs-sub{color:var(--muted);margin:16px 0 24px}
   .tick{display:flex;gap:12px;margin-bottom:12px;font-size:.98rem;align-items:flex-start}
   .tick svg{width:18px;height:18px;flex:none;margin-top:4px}
-  .compare{color:var(--muted);font-size:.88rem;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-
-  /* Vakken */
-  .vakken{padding:40px 0;border-bottom:1px solid var(--line)}
-  .vaklijst{display:flex;gap:8px;flex-wrap:wrap;list-style:none}
-  .vaklijst li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.92rem}
-  .vakken .naschrift{color:var(--muted);font-size:.9rem;margin-top:16px;max-width:62ch}
+  .compare{color:var(--muted);font-size:.88rem;margin-top:20px}
+  @keyframes wissel{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .bedrag.wissel{animation:wissel .24s var(--ease-out)}
 
   /* Vragen */
+  .faq{max-width:760px;margin-top:32px}
   details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;padding:20px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--gold);font-size:1.4rem;font-weight:400;transition:transform .2s ease}
+  summary::after{content:"+";color:var(--gold);font-size:1.4rem;font-weight:400;line-height:1;transition:transform .2s var(--ease-out);flex:none}
   details[open] summary::after{transform:rotate(45deg)}
   details p{padding:0 0 20px;color:var(--muted);font-size:.96rem;max-width:68ch}
   details p strong{color:var(--text)}
+  details[open] p{animation:open .22s var(--ease-out)}
+  @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-  .beta-band{text-align:center;padding:80px 24px;border-bottom:1px solid var(--line)}
-  .beta-band h2{margin:0 auto}
-  .beta-band .sec-lead{margin:16px auto 32px;max-width:52ch}
+  /* Meedoen */
+  .meedoen{text-align:center;padding:88px 0}
+  .meedoen h2{margin:0 auto}
+  .meedoen .sec-lead{margin:16px auto 32px;max-width:52ch}
+  .meedoen .cta-row{justify-content:center}
 
-  footer{padding:48px 0 56px;color:var(--muted);font-size:.88rem}
+  footer{padding:48px 0 96px;color:var(--muted);font-size:.88rem}
   .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .foot-links{display:flex;gap:0 20px;flex-wrap:wrap}
-  .foot-links a{color:var(--muted);display:inline-flex;align-items:center;min-height:48px} .foot-links a:hover{color:var(--text)}
-  .skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--gold);color:#1C1C1E;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+  .foot-links a{color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
+  @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--text)}}
+  .skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--gold);color:var(--on-gold);padding:12px 16px;border-radius:var(--r-sm);font-weight:700}
   .skip:focus{top:16px}
 
-  /* Rustig binnenkomen bij het scrollen; niet bij "minder beweging". */
+  /* Vaste knop: verschijnt na het openingsblok, weg bij het meedoen-blok. */
+  .vast{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),background-color .15s ease}
+  .vast.zicht{opacity:1;transform:none;pointer-events:auto}
+
+  /* Rustig binnenkomen bij het scrollen. */
   .rv{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
   .rv.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* Binnenkomst van het openingsblok, één keer. */
+  @keyframes op{from{opacity:0;transform:translateY(var(--op,10px))}to{opacity:1;transform:none}}
+  .hero-tekst>*{animation:op .56s var(--ease-out) both}
+  .hero-tekst>:nth-child(2){animation-delay:40ms}
+  .hero-tekst>:nth-child(3){animation-delay:80ms}
+  .hero-tekst>:nth-child(4){animation-delay:110ms}
+  .hero-tekst>:nth-child(5){animation-delay:150ms}
+  .hero-tekst>:nth-child(n+6){animation-delay:200ms;--op:0px}
+  .demo{animation:op .7s var(--ease-out) 90ms both;--op:18px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    .laag{transform:none}
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 
-<nav><div class="wrap nav-in">
-  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
+<nav aria-label="Hoofdmenu"><div class="wrap nav-in">
+  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
   <div class="nav-links">
-    <a href="#schermen">De app</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a>
+    <a href="#vak">Per vak</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a>
   </div>
-  <a class="btn small" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Meedoen</a>
+  <a class="btn" href="#meedoen">Meedoen</a>
 </div></nav>
-<main id="inhoud">
 
+<main id="inhoud">
 <header><div class="wrap hero">
-  <div>
+  <div class="hero-tekst">
     <p class="kicker">Voor de vakman met een eigen zaak in België en Nederland</p>
-    <h1>Klussen, offertes en facturen op je telefoon. Ook zonder bereik.</h1>
+    <h1>Klussen, offertes en facturen op je telefoon. Ook zonder bereik</h1>
     <p class="prijsregel"><span class="num">€&nbsp;20,65</span> per maand excl. btw (<span class="num">€&nbsp;24,99</span> incl.), alles erin.</p>
     <p class="lead">Ook planning, foto's en getekende werkbonnen. In de kelder werkt FABE gewoon door en synchroniseert zodra je weer bereik hebt.</p>
-    <div class="cta-row">
-      <a class="btn" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Gratis meedoen met de bèta</a>
-      <a class="btn ghost" href="#schermen">Bekijk de app</a>
-    </div>
+    <div class="cta-row"><a class="btn" href="#meedoen">Gratis meedoen met de bèta</a></div>
     <dl class="feiten">
       <div><dt>Prijs incl. btw</dt><dd class="num">€&nbsp;24,99 / maand</dd></div>
       <div><dt>Jaarprijs incl. btw</dt><dd class="num">€&nbsp;249,90 / jaar</dd></div>
-      <div><dt>Offline</dt><dd>Volledig</dd></div>
+      <div><dt>Zonder bereik</dt><dd>Werkt door</dd></div>
       <div><dt>Voor</dt><dd>Android</dd></div>
     </dl>
-    <p class="feit-noot">iPhone volgt: <a href="mailto:info@getfabe.com?subject=FABE%20op%20iPhone">laat het weten</a>.</p>
+    <p class="feit-noot">iPhone volgt:&nbsp;<a href="mailto:info@getfabe.com?subject=FABE%20op%20iPhone">laat het weten</a></p>
   </div>
-  <div class="toestel"><picture><source type="image/webp" srcset="img/vandaag-600.webp 600w, img/vandaag-900.webp 900w" sizes="(max-width:860px) 260px, 300px"><img src="img/vandaag.png" width="1080" height="1920" fetchpriority="high" alt="Het scherm Vandaag in FABE: de klussen van vandaag met tijd en status, en wat er nog moet gebeuren."></picture></div>
+
+  <div class="demo" id="demo">
+    <div class="toestel">
+      <div class="scherm" id="scherm" aria-live="polite">
+        <div class="laag aan" data-stap="0" aria-label="Scherm Vandaag">
+          <img src="img/vandaag-600.webp" width="600" height="1067" fetchpriority="high" alt="Het scherm Vandaag in FABE met twee klussen: Cv-ketel jaarbeurt om 08:30 en Lekkage onder de gootsteen om 13:00.">
+          <button class="tik hint" type="button" data-naar="1" style="left:4%;top:42%;width:92%;height:12.5%"><span class="sr">Open de klus Cv-ketel jaarbeurt</span></button>
+        </div>
+        <div class="laag" data-stap="1" aria-label="Scherm Klus">
+          <img src="img/klus-600.webp" width="600" height="1067" loading="lazy" decoding="async" alt="De klus Cv-ketel jaarbeurt bij Mevr. De Vries, met knoppen voor bellen, WhatsApp, navigeren en Start klus.">
+          <button class="tik hint" type="button" data-naar="2" style="left:34%;top:23.5%;width:18%;height:10%" tabindex="-1"><span class="sr">Open het tabblad Factuur</span></button>
+        </div>
+        <div class="laag" data-stap="2" aria-label="Scherm Factuur">
+          <div class="fs">
+            <div class="fs-status"></div>
+            <div class="fs-kop"><svg viewBox="0 0 24 24" fill="none" stroke="#EEEEEE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Factuur #014 · 2026</div>
+            <div class="fs-in">
+              <div><div class="fs-titel">Cv-ketel jaarbeurt</div><div class="fs-sub">Mevr. De Vries · Loodgieterswerk</div></div>
+              <button class="fs-qr" type="button" data-naar="3" tabindex="-1">Betaal-QR tonen</button>
+              <div class="fs-sec">Werk en materiaal</div>
+              <ul class="fs-regels" id="fs-regels"></ul>
+              <div class="fs-som" id="fs-som"></div>
+              <div class="fs-knop" aria-hidden="true">Verstuur als PDF</div>
+            </div>
+          </div>
+        </div>
+        <div class="laag" data-stap="3" aria-label="Scherm Betalen">
+          <img src="img/betalen-600.webp" width="600" height="1067" loading="lazy" decoding="async" alt="Het betaalscherm: € 235,95 voor factuur #014, met een QR-code die de klant scant met de bank-app.">
+          <button class="tik" type="button" data-naar="0" style="left:36%;top:81.5%;width:28%;height:10%" tabindex="-1"><span class="sr">Klaar, terug naar Vandaag</span></button>
+        </div>
+      </div>
+    </div>
+    <ol class="stappen" aria-label="Stappen in de demo">
+      <li><button type="button" data-naar="0" aria-current="step">Vandaag</button></li>
+      <li><button type="button" data-naar="1">Klus</button></li>
+      <li><button type="button" data-naar="2">Factuur</button></li>
+      <li><button type="button" data-naar="3">Betalen</button></li>
+    </ol>
+    <p class="demo-noot" id="demo-noot">Tik op de eerste klus.</p>
+  </div>
+
 </div></header>
 
-<section id="schermen"><div class="wrap">
-  <p class="sec-kicker rv">De app</p>
-  <h2 class="rv">Zo ziet je werkdag eruit</h2>
-  <p class="sec-lead rv">Schermafdrukken uit FABE zelf, met verzonnen klanten.</p>
-  <div class="schermen">
-    <figure class="rv"><picture><source type="image/webp" srcset="img/klus-600.webp 600w, img/klus-900.webp 900w" sizes="(max-width:560px) calc(100vw - 48px), (max-width:860px) calc(50vw - 36px), 328px"><img src="img/klus.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Een klus in FABE met klant, adres, tijd en de knop om de klus af te ronden."></picture><figcaption><b>De klus</b>Klant, adres, foto's en werkbon op één plek.</figcaption></figure>
-    <figure class="rv"><picture><source type="image/webp" srcset="img/agenda-600.webp 600w, img/agenda-900.webp 900w" sizes="(max-width:560px) calc(100vw - 48px), (max-width:860px) calc(50vw - 36px), 328px"><img src="img/agenda.png" width="1080" height="1920" loading="lazy" decoding="async" alt="De agenda in FABE met geplande klussen per dag."></picture><figcaption><b>De agenda</b>Wat er gepland staat, en wat nog geen dag heeft.</figcaption></figure>
-    <figure class="rv"><picture><source type="image/webp" srcset="img/betalen-600.webp 600w, img/betalen-900.webp 900w" sizes="(max-width:560px) calc(100vw - 48px), (max-width:860px) calc(50vw - 36px), 328px"><img src="img/betalen.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Een factuur in FABE met een betaal-QR-code voor de klant."></picture><figcaption><b>Betaald worden</b>De klant scant de QR-code en betaalt meteen.</figcaption></figure>
+<section id="vak"><div class="wrap">
+  <h2 class="rv">Kies je vak</h2>
+  <p class="sec-lead rv">Een voorbeeldklus en de factuur die eruit komt. Verzonnen namen en adressen, echte rekensom.</p>
+  <div class="vakken rv" role="tablist" aria-label="Vakken" id="vakken"></div>
+  <div class="vb rv" role="tabpanel" id="vak-paneel" tabindex="0">
+    <div class="vb-blok">
+      <p class="vb-wat">De klus</p>
+      <p class="vb-titel" id="vb-titel"></p>
+      <p class="vb-klant" id="vb-klant"></p>
+      <span class="status">Klaar</span>
+      <ul class="vb-vast" id="vb-vast"></ul>
+    </div>
+    <div class="vb-blok">
+      <p class="vb-wat" id="vb-nr"></p>
+      <div class="partijen" id="vb-partijen"></div>
+      <table class="fact">
+        <thead><tr><th scope="col">Omschrijving</th><th scope="col">Bedrag excl. btw</th></tr></thead>
+        <tbody id="vb-regels"></tbody>
+        <tfoot id="vb-som"></tfoot>
+      </table>
+      <p class="fact-clausule" id="vb-clausule" hidden></p>
+    </div>
   </div>
+  <p class="vb-noot rv">Je eigen prijzen en omschrijvingen zet je één keer klaar in je sjablonen. Btw-verlegging en de Belgische tarieven zitten er ook in.</p>
 </div></section>
 
-<div class="vakken"><div class="wrap">
-  <p class="sec-kicker">Voor welk vak</p>
-  <ul class="vaklijst">
-    <li>Loodgieter</li>
-    <li>Elektricien</li>
-    <li>Schilder</li>
-    <li>Dakwerker</li>
-    <li>Tegelzetter</li>
-    <li>Cv-installateur</li>
-    <li>Schrijnwerker / timmerman</li>
-    <li>Klusbedrijf</li>
-  </ul>
-  <p class="naschrift">Eén app voor het werk dat op een werf gebeurt. De klus, de foto's, de werkbon en de factuur zijn overal hetzelfde. Alleen de woorden op je offerte verschillen, en die zet je zelf klaar in je eigen sjablonen.</p>
-</div></div>
+<section id="zonder-bereik"><div class="wrap zb">
+  <div>
+    <h2 class="rv">Factuur maken in de kelder, zonder bereik</h2>
+    <p class="sec-lead rv">Klussen, offertes, facturen, foto's en werkbonnen staan op je telefoon zelf. Je werkt door, en zodra je boven weer bereik hebt, zet FABE alles in je cloudback-up.</p>
+    <ul class="zb-lijst rv">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Zonder bereik: klus openen, factuur maken, foto's, werkbon laten tekenen</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Met bereik: versturen, inspreken, kaart en route, het weer, een vertaaltaal downloaden</span></li>
+    </ul>
+  </div>
+  <div class="film rv" id="film">
+    <div class="film-kader">
+      <img id="film-poster" src="img/hero-b-poster.webp" width="600" height="800" loading="lazy" decoding="async" alt="Een factuur maken in de kelder, zonder bereik: FABE maakt hem toch, en synchroniseert boven.">
+    </div>
+    <div class="film-knop"><span>Filmpje van 18 seconden, zonder geluid</span><button type="button" id="film-pauze" hidden>Pauzeren</button></div>
+  </div>
+</div></section>
 
 <section id="functies"><div class="wrap">
-  <p class="sec-kicker rv">Waarom FABE</p>
-  <h2 class="rv">Gemaakt voor de werf, niet voor het kantoor</h2>
-  <p class="sec-lead rv"><b>Gebouwd voor de vakman die zijn eigen zaak runt: klussen, offertes, facturen, materialen en uren op één telefoon, en het blijft werken zonder bereik op de werf.</b> De meeste software is gebouwd voor teams met een planner achter een bureau. FABE heeft grote knoppen, één duidelijke actie per scherm, en onderbreekt je op het juiste moment in plaats van 's avonds aan de keukentafel.</p>
-  <div class="grid3">
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
-      <h3>Werkt ook in de kruipruimte</h3><p>Volledig offline te gebruiken. Geen bereik in de kelder? Alles werkt gewoon door en synchroniseert vanzelf zodra je weer boven bent.</p></div>
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-      <h3>Bewijs bij discussies</h3><p>Voor- en na-foto's met tijdstempel, een getekende werkbon en meerwerk vastgelegd op het moment zelf: bij de klant, niet uit het geheugen.</p></div>
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-      <h3>Je dag, geregeld</h3><p>Agenda en weekkaart, een seintje als twee klussen te krap na elkaar staan, en "Ik ben onderweg" of "Ik loop uit" in één tik, in de taal van de klant.</p></div>
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
-      <h3>Van offerte tot betaald<span class="nieuw">NIEUW</span></h3><p>Offerte in minuten, factuur uit de klus zelf, en een QR-code waarmee de klant direct vanaf de factuur betaalt. Kent btw-verlegging.</p></div>
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <h3>Je werk staat veilig</h3><p>Telefoon kapot of gestolen? Met een gratis account staat je hele administratie versleuteld in een Europese cloud en zet je alles terug op een nieuw toestel.</p></div>
-    <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></div>
-      <h3>Spreekt de taal van je klant</h3><p>Nederlands, Frans en Engels. Offertes, facturen en berichten gaan automatisch in de taal die je per klant instelt.</p></div>
-  </div>
-</div></section>
-
-<section id="kosten"><div class="wrap">
-  <p class="sec-kicker rv">Kosten en btw</p>
-  <h2 class="rv">Bonnetjes die zichzelf optellen</h2>
-  <p class="sec-lead rv">Foto van de bon op de klus, FABE leest bedrag en btw. Elke kost staat bij de juiste klus én in je kwartaaloverzicht: btw op je facturen min btw op je kosten, dus je weet voor de aangifte wat je betaalt of terugkrijgt. Ook voor verzekering, telefoon en andere kosten zonder bon.</p>
+  <h2 class="rv">Gemaakt voor de werf</h2>
+  <p class="sec-lead rv"><b>Gebouwd voor de vakman die zijn eigen zaak runt: klussen, offertes, facturen, materialen en uren op één telefoon, en het blijft werken zonder bereik op de werf.</b> Grote knoppen, één duidelijke actie per scherm.</p>
+  <ul class="redenen">
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <h3>Bewijs bij discussies</h3><p>Voor- en na-foto's met tijdstempel, een getekende werkbon en meerwerk vastgelegd terwijl je bij de klant staat.</p></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <h3>Je dag, geregeld</h3><p>Agenda en weekkaart, een seintje als twee klussen te krap na elkaar staan, en "Ik loop uit" in één tik.</p></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7-3-2-3 2-3-2-3 2-3-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <h3>Bonnetjes die zichzelf optellen</h3><p>Foto van de bon, FABE leest bedrag en btw. Je kwartaaloverzicht laat zien wat je betaalt of terugkrijgt.</p></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+      <h3>In de taal van je klant</h3><p>Offertes, facturen en berichten gaan in de taal die je per klant instelt: Nederlands, Frans of Engels.</p></li>
+  </ul>
 </div></section>
 
 <section id="werkdag"><div class="wrap">
-  <p class="sec-kicker rv">Zo werkt het</p>
   <h2 class="rv">Eén klus, van begin tot betaald</h2>
   <ol class="steps">
-    <li class="step rv"><h3>Klus erin, klaar</h3><p>Klant en klus aanmaken kost seconden. FABE zoekt het adres erbij, plant de rit en waarschuwt wanneer je moet vertrekken.</p></li>
-    <li class="step rv"><h3>Werken en vastleggen</h3><p>Foto's vóór en na, meerwerk direct genoteerd, werkbon ter plekke getekend. Alles hangt aan de klus, niets raakt kwijt.</p></li>
-    <li class="step rv"><h3>Factuur eruit, geld erin</h3><p>De factuur staat al voor je klaar op basis van wat je vastlegde. Versturen, klaar. Te laat betaald? FABE houdt het bij en zet de herinnering klaar.</p></li>
+    <li class="rv"><h3>Klus erin</h3><p>Klant en klus aanmaken kost seconden. FABE zoekt het adres erbij en waarschuwt wanneer je moet vertrekken.</p></li>
+    <li class="rv"><h3>Werken en vastleggen</h3><p>Foto's vóór en na, meerwerk direct genoteerd, werkbon ter plekke getekend. Alles hangt aan de klus.</p></li>
+    <li class="rv"><h3>Factuur eruit, geld erin</h3><p>De factuur staat klaar op basis van wat je vastlegde. Te laat betaald? FABE zet de herinnering klaar.</p></li>
   </ol>
 </div></section>
 
 <section id="prijs"><div class="wrap">
-  <p class="sec-kicker rv">Prijs</p>
-  <h2 class="rv">Eén prijs. Alles erin. Geen kleine lettertjes.</h2>
-  <div class="price-card rv">
-    <div class="price-left">
-      <div class="price-num">€&nbsp;20,65<small>per maand excl. btw</small></div>
-      <div class="price-excl num">€&nbsp;24,99 per maand inclusief btw</div>
-      <p class="price-jaar num">Of per jaar: €&nbsp;206,53 excl. btw (€&nbsp;249,90 incl.), €&nbsp;49,98 minder dan 12&nbsp;×&nbsp;€&nbsp;24,99.</p>
-      <p class="price-sub">Vast bedrag. Geen prijs per gebruiker, geen limiet op klussen of facturen.</p>
-      <a class="btn" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Start gratis in de bèta</a>
+  <h2 class="rv">Eén prijs, alles erin</h2>
+  <div class="schakel rv">
+    <div class="seg" role="group" aria-label="Looptijd">
+      <button type="button" data-looptijd="maand" aria-pressed="true">Per maand</button>
+      <button type="button" data-looptijd="jaar" aria-pressed="false">Per jaar</button>
     </div>
-    <div class="price-right">
-      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Volledig offline te gebruiken</div>
+    <div class="seg" role="group" aria-label="Btw">
+      <button type="button" data-btw="excl" aria-pressed="true">Excl. btw</button>
+      <button type="button" data-btw="incl" aria-pressed="false">Incl. btw</button>
+    </div>
+  </div>
+  <div class="prijs rv">
+    <div class="prijs-l">
+      <div aria-live="polite">
+        <div class="bedrag" id="bedrag">€&nbsp;20,65</div>
+        <p class="per" id="per">per maand excl. btw</p>
+        <p class="ander num" id="ander">€&nbsp;24,99 per maand incl. btw</p>
+        <p class="spaar num" id="spaar"></p>
+      </div>
+      <p class="prijs-sub">Vast bedrag. Geen prijs per gebruiker, geen limiet op klussen of facturen.</p>
+      <a class="btn" href="#meedoen">Start gratis in de bèta</a>
+    </div>
+    <div class="prijs-r">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Werkt zonder bereik op de werf</div>
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Onbeperkt klanten, klussen, offertes en facturen</div>
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Foto's, handtekeningen en spraakmemo's inbegrepen</div>
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cloudback-up in de EU inbegrepen</div>
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Maandplan maandelijks opzegbaar, jaarplan per jaar. Je gegevens neem je mee</div>
-      <p class="compare">Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, geen offline.</p>
+      <p class="compare">Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, niet zonder bereik.</p>
     </div>
   </div>
   <p class="sec-lead rv">Tijdens de bèta betaal je niets en zijn er geen betaalgegevens nodig. Het abonnement loopt via Google Play; opzeggen en terugbetaling staan in de <a href="/voorwaarden.html">gebruiksvoorwaarden</a>.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <p class="sec-kicker rv">Veelgestelde vragen</p>
-  <h2 class="rv">Eerlijke antwoorden</h2>
-  <div style="max-width:760px;margin-top:32px;border-top:1px solid var(--line)">
-    <details class="rv"><summary>Werkt FABE echt zonder internet?</summary><p>Ja, volledig. FABE is lokaal-eerst gebouwd: alles staat op je eigen telefoon en de app heeft geen verbinding nodig om te werken. Zodra er weer bereik is, synchroniseert alles vanzelf naar je beveiligde cloudback-up.</p></details>
-    <details class="rv"><summary>Van wie zijn mijn gegevens?</summary><p>Van jou. Je administratie staat op je eigen toestel en, met een account, versleuteld op servers in de EU (Frankfurt). Wij verkopen geen gegevens, tonen geen advertenties en gebruiken geen tracking of cookies (zie <a href="/cookies.html">Cookies</a>). Stap je eruit, dan neem je alles mee via de export.</p></details>
-    <details class="rv"><summary>Kan ik maandelijks opzeggen?</summary><p>Met het maandplan wel: je zegt per maand op, zonder opzegtermijn-trucs. Het jaarplan loopt per jaar. En tijdens de bèta betaal je helemaal niets. Opzeggen en terugbetaling staan in de <a href="/voorwaarden.html">gebruiksvoorwaarden</a>.</p></details>
-    <details class="rv"><summary>Is er een iPhone-versie?</summary><p>FABE start op Android; een iPhone-versie staat op de planning. Laat via <a href="mailto:info@getfabe.com">info@getfabe.com</a> weten dat je interesse hebt. Dat bepaalt mee hoe snel hij er komt.</p></details>
-    <details class="rv"><summary>Kent FABE btw-verlegging en Belgische én Nederlandse btw?</summary><p>Ja. FABE is voor de Benelux gebouwd, niet vertaald uit het Engels: btw-tarieven, btw-verlegging en documenten in het Nederlands en Frans zitten erin.</p></details>
-    <details class="rv"><summary>Wat kost software voor vakmensen?</summary><p>FABE kost <strong>€&nbsp;20,65 per maand exclusief btw</strong> (€&nbsp;24,99 inclusief btw), of <strong>€&nbsp;206,53 per jaar exclusief btw</strong> (€&nbsp;249,90 inclusief btw, €&nbsp;49,98 minder dan 12 × €&nbsp;24,99), alles inbegrepen, zonder prijs per gebruiker en zonder limiet op klussen of facturen. Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, geen offline.</p></details>
-    <details class="rv"><summary>Vervangt FABE mijn boekhoudprogramma?</summary><p>Nee, en dat is met opzet. FABE maakt je offertes en facturen op de werf en houdt de wettelijk doorlopende nummering bij; je boekhouder of boekhoudpakket doet de rest. Je haalt alles eruit via <strong>UBL</strong> (het e-factuurformaat dat de meeste pakketten inlezen) en via een CSV-export.</p></details>
-    <details class="rv"><summary>Werkt het voor een klusbedrijf met een helper?</summary><p>Ja. Er is <strong>geen prijs per gebruiker</strong>: één abonnement van €&nbsp;20,65 per maand excl. btw dekt je zaak. Wel een eerlijke beperking voor nu: gebruik voorlopig één account per toestel. Twee toestellen die tegelijk dezelfde klus bewerken, gaat goed, maar de laatste die synchroniseert wint. De app zegt dat dan ook met zoveel woorden, in plaats van het stil te laten gebeuren.</p></details>
-    <details class="rv"><summary>Voldoet FABE aan de factuureisen in Nederland en België?</summary><p>FABE is voor beide landen gebouwd: doorlopende factuurnummering per jaar, de btw-tarieven van NL en BE, <strong>btw-verlegging</strong> voor werk in onroerend goed, en UBL-bestanden (Peppol BIS 3.0) die je boekhouder of je boekhoudpakket inleest. <strong>Let op voor België:</strong> sinds 1 januari 2026 moet een factuur tussen twee Belgische btw-plichtige ondernemingen rechtstreeks via het Peppol-netwerk verstuurd worden. FABE maakt het bestand; het verzenden over Peppol zelf zit er nog niet in. Dat loopt voorlopig via je boekhouder of je Peppol-dienstverlener. De verantwoordelijkheid voor je aangifte blijft bij jou en je boekhouder: FABE is een hulpmiddel, geen fiscaal advies.</p></details>
+  <h2 class="rv">Vragen</h2>
+  <div class="faq">
+    <details><summary>Werkt FABE echt zonder internet?</summary><p>Ja, voor je werk op de werf. Klussen, offertes, facturen, foto's, werkbonnen en bonnetjes staan op je eigen telefoon en werken zonder bereik. Alleen inspreken, versturen, kaart en route, het weer en het downloaden van een vertaaltaal vragen bereik. Zodra er weer bereik is, synchroniseert alles vanzelf naar je cloudback-up.</p></details>
+    <details><summary>Is er een iPhone-versie?</summary><p>FABE start op Android; een iPhone-versie staat op de planning. Laat via <a href="mailto:info@getfabe.com">info@getfabe.com</a> weten dat je interesse hebt. Dat bepaalt mee hoe snel hij er komt.</p></details>
+    <details><summary>Van wie zijn mijn gegevens?</summary><p>Van jou. Je administratie staat op je eigen toestel en, met een account, versleuteld op servers in de EU (Frankfurt). Wij verkopen geen gegevens, tonen geen advertenties en gebruiken geen tracking of cookies (zie <a href="/cookies.html">Cookies</a>). Stap je eruit, dan neem je alles mee via de export.</p></details>
+    <details><summary>Kan ik maandelijks opzeggen?</summary><p>Met het maandplan wel: je zegt per maand op, zonder opzegtermijn-trucs. Het jaarplan loopt per jaar. Tijdens de bèta betaal je niets. Opzeggen en terugbetaling staan in de <a href="/voorwaarden.html">gebruiksvoorwaarden</a>.</p></details>
+    <details><summary>Kent FABE btw-verlegging en Belgische én Nederlandse btw?</summary><p>Ja. FABE is gebouwd voor België en Nederland: btw-tarieven, btw-verlegging en documenten in het Nederlands en Frans zitten erin.</p></details>
+    <details><summary>Wat kost FABE?</summary><p><strong>€&nbsp;20,65 per maand excl. btw</strong> (€&nbsp;24,99 incl. btw), of <strong>€&nbsp;206,53 per jaar excl. btw</strong> (€&nbsp;249,90 incl. btw). Alles inbegrepen, geen prijs per gebruiker en geen limiet op klussen of facturen.</p></details>
+    <details><summary>Vervangt FABE mijn boekhoudprogramma?</summary><p>Nee. FABE maakt je offertes en facturen op de werf en houdt de doorlopende nummering bij; je boekhouder of boekhoudpakket doet de rest. Je haalt alles eruit via <strong>UBL</strong> (het e-factuurformaat dat de meeste pakketten inlezen) en via een CSV-export.</p></details>
+    <details><summary>Werkt het voor een klusbedrijf met een helper?</summary><p>Ja. Er is <strong>geen prijs per gebruiker</strong>: één abonnement dekt je zaak. Gebruik voor nu één account per toestel. Twee toestellen die tegelijk dezelfde klus bewerken gaat goed, maar de laatste die synchroniseert wint. De app meldt dat dan.</p></details>
+    <details><summary>Voldoet FABE aan de factuureisen in Nederland en België?</summary><p>FABE is voor beide landen gebouwd: doorlopende factuurnummering per jaar, de btw-tarieven van NL en BE, <strong>btw-verlegging</strong> voor werk in onroerend goed, en UBL-bestanden (Peppol BIS 3.0) die je boekhouder of je boekhoudpakket inleest. <strong>Let op voor België:</strong> sinds 1 januari 2026 moet een factuur tussen twee Belgische btw-plichtige ondernemingen via het Peppol-netwerk verstuurd worden. Versturen over Peppol vanuit FABE is gebouwd en gaat aan zodra de aansluiting via onze Peppol-dienstverlener rond is; tot dan loopt het via je boekhouder of je eigen Peppol-dienst. Ontvangen gaat niet via FABE. De verantwoordelijkheid voor je aangifte blijft bij jou en je boekhouder: FABE is een hulpmiddel, geen fiscaal advies.</p></details>
   </div>
 </div></section>
 
-<div class="beta-band">
-  <p class="sec-kicker">De bèta loopt</p>
-  <h2>Test FABE gratis op je echte klussen</h2>
-  <p class="sec-lead">De bèta staat open voor vakmensen die FABE op hun echte klussen willen testen. Doe mee, betaal niets, en bepaal mee hoe de app wordt.</p>
-  <div class="cta-row" style="justify-content:center">
-    <a class="btn" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen">Mail info@getfabe.com</a>
-    <a class="btn ghost" href="tel:+31659143689">Bel of app me</a>
+<section class="meedoen" id="meedoen"><div class="wrap">
+  <h2 class="rv">Test FABE gratis op je echte klussen</h2>
+  <p class="sec-lead rv">De bèta staat open voor vakmensen met een Android-telefoon. Stuur een bericht en je hoort van ons hoe je meedoet. Je betaalt niets.</p>
+  <div class="cta-row rv">
+    <a class="btn" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4z"/></svg>App ons op WhatsApp</a>
+    <a class="btn ghost" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen"><svg viewBox="0 0 24 24" fill="none" stroke="#EEEEEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Mail info@getfabe.com</a>
   </div>
-</div>
-
+</div></section>
 </main>
+
+<a class="btn vast" id="vast" href="#meedoen" tabindex="-1" aria-hidden="true">Meedoen</a>
 
 <footer><div class="wrap foot-in">
   <div>
-    <div class="brand" style="font-size:1rem;margin-bottom:12px"><div class="mark" style="width:24px;height:24px;border-radius:6px" aria-hidden="true"><svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
+    <div class="brand" style="font-size:1rem;margin-bottom:12px"><div class="mark" style="width:24px;height:24px;border-radius:6px" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
     <p>Fix And Build Everywhere<br>Een product van ABACOR plus services<br>Zonnestein 196, 3332 NX Zwijndrecht (NL)<br>KvK 96044268 · BTW NL005185918B10</p>
   </div>
   <div class="foot-links">
@@ -337,12 +453,174 @@
 </div></footer>
 
 <script>
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+(() => {
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Bedragen in centen; btw per regel niet afronden, alleen op het totaal.
+  const eur = c => '€ ' + (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const som = regels => {
+    const ex = regels.reduce((t, r) => t + r[2] * r[3], 0);
+    const btw = Math.round(ex * 21 / 100);
+    return { ex, btw, in: ex + btw };
+  };
+
+  // Verzonnen gegevens. Elke factuur draagt de verplichte vermeldingen (NL art. 35a Wet OB,
+  // BE art. 5 KB nr. 1): partijen met adres, KvK/btw-nummer, nummer, factuur- en leverdatum,
+  // aantal en eenheidsprijs, bedrag excl. btw, tarief en btw-bedrag. Alles 21%: geen schilderwerk
+  // aan een woning (9%), en in België een gasketel (sinds 29-7-2025 altijd 21%).
+  const VAN_NL = (soort) => ['Van Dijk ' + soort, 'Havenstraat 12', '3311 AB Dordrecht', 'KvK 12345678', 'Btw NL001234567B01'];
+  // Ondernemingsnummer met een foute controlesom, zodat het van geen echt bedrijf kan zijn.
+  const VAN_BE = ['Peeters Verwarming', 'Stationsstraat 21', '9000 Gent', 'Btw BE 0123.456.789'];
+  // Hero A en het cv-voorbeeld delen deze klus: € 235,95, gelijk aan het betaalscherm.
+  const VAKKEN = [
+    { vak: 'Loodgieter', klus: 'Lekkage onder de gootsteen', klant: ['Fam. Bakker', 'Lindelaan 4', '3312 BC Dordrecht'], van: VAN_NL('Loodgieterswerk'), nr: '031', datum: '12-11-2026', lever: '11-11-2026',
+      vast: ['2 foto\'s voor, 2 na', 'Werkbon getekend door de klant'],
+      regels: [['Arbeid', '1,5 u', 1.5, 5500], ['Sifon', '1', 1, 1850], ['Voorrijkosten', '1', 1, 3500]] },
+    { vak: 'Elektricien', klus: 'Groepenkast uitbreiden', klant: ['Dhr. Jansen', 'Molenstraat 17', '4201 CX Gorinchem'], van: VAN_NL('Elektrotechniek'), nr: '032', datum: '14-11-2026', lever: '13-11-2026',
+      vast: ['Foto van de kast voor en na', 'Meerwerk: extra aardlekautomaat, akkoord van de klant'],
+      regels: [['Arbeid', '3 u', 3, 5800], ['Aardlekautomaat', '2', 2, 4250], ['Voorrijkosten', '1', 1, 3500]] },
+    { vak: 'Schilder', klus: 'Kozijnen kantoor, buitenzijde', klant: ['Visser Advies', 'Ginnekenweg 88', '4818 JK Breda'], van: VAN_NL('Schilderwerken'), nr: '033', datum: '20-11-2026', lever: '16-11 t/m 18-11-2026',
+      vast: ['6 foto\'s voor, 6 na', 'Uren per dag bijgehouden'],
+      regels: [['Arbeid', '12 u', 12, 4800], ['Grondverf en lak', '1', 1, 13840]] },
+    { vak: 'Dakwerker', klus: 'Dakgoot repareren', klant: ['Fam. Smit', 'Kerkbuurt 3', '3354 AA Papendrecht'], van: VAN_NL('Dakwerken'), nr: '034', datum: '21-11-2026', lever: '20-11-2026',
+      vast: ['Foto van de lekkage', 'Werkbon getekend'],
+      regels: [['Arbeid', '4 u', 4, 5200], ['Zinken goot, per meter', '3', 3, 3950], ['Hoogwerker, per dag', '1', 1, 9500]] },
+    { vak: 'Tegelzetter', klus: 'Badkamervloer betegelen', klant: ['Mevr. Mulder', 'Stationsweg 41', '3362 HD Sliedrecht'], van: VAN_NL('Tegelwerken'), nr: '035', datum: '25-11-2026', lever: '23-11 en 24-11-2026',
+      vast: ['Vloer gemeten: 6,2 m²', 'Na-foto\'s bij de klus'],
+      regels: [['Arbeid', '10 u', 10, 5000], ['Tegellijm en voegmiddel', '1', 1, 6480]] },
+    { vak: 'Cv-installateur', klus: 'Cv-ketel jaarbeurt', klant: ['Mevr. De Vries', 'Singel 220', '3311 HN Dordrecht'], van: VAN_NL('Installatietechniek'), nr: '014', datum: '6-12-2026', lever: '6-12-2026',
+      vast: ['Rookgasmeting genoteerd', 'Werkbon getekend door de klant'],
+      regels: [['Jaarlijks onderhoud cv-ketel', '1', 1, 9500], ['Arbeid', '1,5 u', 1.5, 5000], ['Ontstekingselektrode', '1', 1, 2500]] },
+    { vak: 'Schrijnwerker / timmerman', klus: 'Binnendeur afhangen', klant: ['Dhr. De Boer', 'Vriesestraat 30', '3311 NS Dordrecht'], van: VAN_NL('Timmerwerken'), nr: '037', datum: '27-11-2026', lever: '26-11-2026',
+      vast: ['Maten van de sponning', 'Foto van het beslag'],
+      regels: [['Arbeid', '3 u', 3, 5000], ['Scharnieren', '3', 3, 1250], ['Deurbeslag', '1', 1, 4600]] },
+    { vak: 'Klusbedrijf', klus: 'Schutting plaatsen', klant: ['Fam. Bos', 'Weverskade 15', '3341 EC Hendrik-Ido-Ambacht'], van: VAN_NL('Klusbedrijf'), nr: '038', datum: '30-11-2026', lever: '28-11-2026',
+      vast: ['Tuin opgemeten: 7,2 m', 'Meerwerk: oude schutting afvoeren, apart vermeld'],
+      regels: [['Arbeid', '8 u', 8, 4500], ['Schuttingscherm', '4', 4, 5495], ['Paal', '5', 5, 1450]] },
+    { vak: 'Cv-installateur in België', klus: 'Gasketel vervangen', klant: ['Fam. Claes', 'Veldstraat 8', '9000 Gent'], van: VAN_BE, nr: '052', datum: '3-12-2026', lever: '2-12-2026',
+      vast: ['Oude ketel afgevoerd, foto erbij', 'Werkbon getekend door de klant'],
+      noot: 'In België geldt voor een gasketel 21% btw, ook in een woning van meer dan tien jaar oud.',
+      regels: [['Condenserende gasketel', '1', 1, 185000], ['Arbeid', '6 u', 6, 5500], ['Afvoer oude ketel', '1', 1, 7500]] },
+  ];
+
+  /* ---------- Hero A: telefoon ---------- */
+  const lagen = [...document.querySelectorAll('.laag')];
+  const stapKnoppen = [...document.querySelectorAll('.stappen button')];
+  const noot = document.getElementById('demo-noot');
+  const NOTEN = ['Tik op de eerste klus.', 'Tik op Factuur, bovenin.', 'De factuur staat klaar uit de klus. Tik op Betaal-QR tonen.', 'De klant scant en betaalt. Tik op Klaar.'];
+  let stap = 0;
+  const cv = VAKKEN[5], cvSom = som(cv.regels);
+  document.getElementById('fs-regels').innerHTML = cv.regels.map(r => `<li><span>${r[0]}${r[1] !== '1' ? ' (' + r[1] + ')' : ''}</span><span>${eur(r[2] * r[3])}</span></li>`).join('');
+  document.getElementById('fs-som').innerHTML = `<div><span>Subtotaal excl. btw</span><span>${eur(cvSom.ex)}</span></div><div><span>BTW (21%)</span><span>${eur(cvSom.btw)}</span></div><div class="tot"><span>Totaal incl. btw</span><span>${eur(cvSom.in)}</span></div>`;
+  const naar = n => {
+    if (n === stap) return;
+    lagen.forEach((l, i) => {
+      l.classList.toggle('terug', i < n);
+      l.classList.toggle('aan', i === n);
+      l.querySelectorAll('button').forEach(b => b.tabIndex = i === n ? 0 : -1);
+    });
+    stapKnoppen.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    noot.textContent = NOTEN[n];
+    stap = n;
+  };
+  document.getElementById('demo').addEventListener('click', e => {
+    const b = e.target.closest('[data-naar]');
+    if (b) naar(+b.dataset.naar);
+  });
+
+  /* ---------- Kies je vak ---------- */
+  const lijst = document.getElementById('vakken');
+  lijst.innerHTML = VAKKEN.map((v, i) => `<button type="button" role="tab" id="vak-${i}" aria-controls="vak-paneel" aria-selected="false" tabindex="-1">${v.vak}</button>`).join('');
+  const tabs = [...lijst.children];
+  const vink = '<svg viewBox="0 0 24 24" fill="none" stroke="#ADADB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const kiesVak = (i, focus) => {
+    const v = VAKKEN[i], s = som(v.regels);
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    document.getElementById('vak-paneel').setAttribute('aria-labelledby', 'vak-' + i);
+    document.getElementById('vb-titel').textContent = v.klus;
+    document.getElementById('vb-klant').textContent = v.klant[0] + ', ' + v.klant[2].replace(/^\d{4}( [A-Z]{2})? /, '');
+    document.getElementById('vb-vast').innerHTML = v.vast.map(x => `<li>${vink}<span>${x}</span></li>`).join('');
+    document.getElementById('vb-nr').textContent = `Factuur #${v.nr} · 2026`;
+    const blok = (kop, r) => `<div>${kop}<b>${r[0]}</b>${r.slice(1).join('<br>')}</div>`;
+    document.getElementById('vb-partijen').innerHTML = blok('Van', v.van) + blok('Aan', v.klant) + blok('Factuurdatum', [v.datum]) + blok('Leverdatum', [v.lever]);
+    document.getElementById('vb-regels').innerHTML = v.regels.map(r => `<tr><td>${r[0]}<small>${r[1]} × ${eur(r[3])}</small></td><td>${eur(r[2] * r[3])}</td></tr>`).join('');
+    document.getElementById('vb-som').innerHTML = `<tr><td>Totaal excl. btw</td><td>${eur(s.ex)}</td></tr><tr><td>Btw 21%</td><td>${eur(s.btw)}</td></tr><tr class="tot"><td>Totaal incl. btw</td><td>${eur(s.in)}</td></tr>`;
+    const cl = document.getElementById('vb-clausule');
+    cl.hidden = !v.noot; cl.textContent = v.noot || '';
+  };
+  lijst.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) kiesVak(tabs.indexOf(t)); });
+  lijst.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); kiesVak((i + d + tabs.length) % tabs.length, true); }
+    if (e.key === 'Home') { e.preventDefault(); kiesVak(0, true); }
+    if (e.key === 'End') { e.preventDefault(); kiesVak(tabs.length - 1, true); }
+  });
+  kiesVak(0);
+
+  /* ---------- Prijs ---------- */
+  // Vaste bedragen uit het prijsbesluit; de besparing is 12 maanden min het jaarbedrag.
+  const PRIJS = { maand: { incl: 2499, excl: 2065 }, jaar: { incl: 24990, excl: 20653 } };
+  let looptijd = 'maand', btw = 'excl';
+  const bedrag = document.getElementById('bedrag');
+  const toonPrijs = () => {
+    const ander = btw === 'excl' ? 'incl' : 'excl', per = looptijd === 'maand' ? 'per maand' : 'per jaar';
+    bedrag.textContent = eur(PRIJS[looptijd][btw]);
+    document.getElementById('per').textContent = `${per} ${btw}. btw`;
+    document.getElementById('ander').textContent = `${eur(PRIJS[looptijd][ander])} ${per} ${ander}. btw`;
+    document.getElementById('spaar').textContent = looptijd === 'jaar'
+      ? `${eur(12 * PRIJS.maand[btw] - PRIJS.jaar[btw])} minder dan 12 × ${eur(PRIJS.maand[btw])} (${btw}. btw)` : '';
+    bedrag.classList.remove('wissel'); void bedrag.offsetWidth; bedrag.classList.add('wissel');
+  };
+  document.querySelectorAll('[data-looptijd],[data-btw]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.looptijd ? 'looptijd' : 'btw';
+    if (k === 'looptijd') looptijd = b.dataset.looptijd; else btw = b.dataset.btw;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    toonPrijs();
+  }));
+
+  /* ---------- Vaste knop ---------- */
+  const vast = document.getElementById('vast');
+  let voorbijHero = false, bijMeedoen = false;
+  const zet = () => { const z = voorbijHero && !bijMeedoen; vast.classList.toggle('zicht', z); vast.tabIndex = z ? 0 : -1; vast.setAttribute('aria-hidden', !z); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { voorbijHero = !e.isIntersecting && e.boundingClientRect.top < 0; zet(); }).observe(document.querySelector('header'));
+    new IntersectionObserver(([e]) => { bijMeedoen = e.isIntersecting; zet(); }).observe(document.getElementById('meedoen'));
   }
+
+  /* ---------- Binnenkomen bij scrollen ---------- */
+  const rv = document.querySelectorAll('.rv');
+  if (!rustig && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('in'));
+
+  /* ---------- Filmpje: pas als het in beeld komt, en alleen zonder "minder beweging" ---------- */
+  const film = document.getElementById('film');
+  let video = null;
+  const laadFilm = () => {
+    if (video || rustig) return;
+    video = document.createElement('video');
+    Object.assign(video, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto', width: 600, height: 800 });
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    video.poster = 'img/hero-b-poster.webp';
+    video.setAttribute('aria-label', document.getElementById('film-poster').alt);
+    video.innerHTML = '<source src="img/hero-b.webm" type="video/webm"><source src="img/hero-b.mp4" type="video/mp4">';
+    document.getElementById('film-poster').replaceWith(video);
+    const knop = document.getElementById('film-pauze');
+    knop.hidden = false;
+    // autoplay alleen is niet genoeg in elke browser; blokkeert hij toch, dan blijft het posterbeeld met een afspeelknop.
+    video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+    video.addEventListener('play', () => knop.textContent = 'Pauzeren');
+    video.addEventListener('pause', () => knop.textContent = 'Afspelen');
+    knop.onclick = () => video.paused ? video.play().catch(() => {}) : video.pause();
+  };
+
+  if (!rustig && 'IntersectionObserver' in window) {
+    const fo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fo.disconnect(); laadFilm(); } }, { rootMargin: '300px 0px' });
+    fo.observe(film);
+  }
+})();
 </script>
 </body>
 </html>

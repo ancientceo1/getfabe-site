@@ -94,6 +94,7 @@
   .nav-in .knop{min-height:48px;padding:10px 18px;font-size:16px;white-space:nowrap}
 
   /* 1. Hero */
+  .cta-noot{color:var(--zacht);font-size:.95rem;margin-top:12px}
   /* clip: de gloed achter de telefoon (620 px) maakte op een telefoon de hele pagina 505 px breed (uitgezoomd); body-clip helpt daar niet. */
   header{position:relative;overflow-x:clip;border-bottom:1px solid var(--lijn)}
   .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
@@ -109,6 +110,20 @@
   .feit-noot{color:var(--dof);font-size:.9rem;margin-top:12px}
   .feit-noot a{display:inline-flex;align-items:center;min-height:48px}
   @media(max-width:960px){.hero{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:64px}}
+  @media(max-width:600px){
+    .hero{display:flex;flex-direction:column;gap:0;padding-top:28px}
+    .hero-tekst{display:contents}
+    .kicker{order:1;margin-bottom:10px;font-size:.9rem}
+    h1{order:2;font-size:2.15rem}
+    .prijsregel{order:3;margin-top:16px;font-size:1.02rem}
+    .hero .cta-row{order:4;margin-top:18px}
+    .cta-noot{order:5}
+    .hero .cta-row .glas{display:none}
+    .demo{order:6;margin-top:28px}
+    .lead{order:7;margin:32px 0 0}
+    .feiten{order:8;margin-top:24px}
+    .feit-noot{order:9}
+  }
 
   /* De telefoon in de hero: draait per stap naar de kaart die erbij hoort. */
   .demo{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:480px}
@@ -207,6 +222,9 @@
   .vakken button{min-height:48px;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--inkt);background:var(--vel);border:1px solid #cfc6b3;box-shadow:0 2px 0 #d9d0bd;transition:transform .16s var(--ease-out)}
   .vakken button:active{transform:translateY(1px)}
   .vakken button[aria-selected="true"]{color:#f2efe9;background:linear-gradient(180deg,#34322d,#19191b);border-color:#19191b;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #000}
+  #vak a{color:var(--bruin);text-decoration:underline;text-underline-offset:3px}
+  .pdfs{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:0 24px}
+  .pdfs a{display:inline-flex;align-items:center;min-height:48px;font-weight:600}
   .vb-noot{color:var(--inkt-zacht);font-size:.92rem;margin-top:22px;max-width:52ch}
   .stapel{position:relative;padding:8px 6px 40px}
   .vel{background:var(--vel);color:var(--inkt);border-radius:6px;box-shadow:0 2px 0 #d9d0bd,0 30px 60px rgba(60,45,15,.25)}
@@ -305,6 +323,8 @@
   .slot-blok .mail{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;color:var(--inkt);font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .slot-blok .mail svg{width:20px;height:20px}
   .slot-blok :focus-visible{outline-color:var(--inkt)}
+  .qr{display:none}
+  @media(min-width:900px){.qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:36px;font-weight:600}.qr svg{border-radius:8px;box-shadow:0 2px 0 #8a5f12}}
   @media(max-width:600px){.slot-blok{padding:48px 20px;border-radius:24px}}
 
   footer{padding:48px 0 96px;color:var(--dof);font-size:.88rem;border-top:1px solid var(--lijn)}
@@ -332,9 +352,9 @@
 <nav aria-label="Hoofdmenu"><div class="wrap nav-in">
   <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#19191b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>FABE</div>
   <div class="nav-links">
-    <a href="#zo-werkt-het">Zo werkt het</a><a href="#vak">Per vak</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a>
+    <a href="#zo-werkt-het">Zo werkt het</a><a href="#vak">Per vak</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a><a href="/handleiding.html">Hulp</a>
   </div>
-  <a class="knop goud" href="#meedoen">Meedoen</a>
+  <a class="knop goud" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE">Meedoen</a>
 </div></nav>
 
 <main id="inhoud">
@@ -344,14 +364,15 @@
     <h1>Klussen, offertes en facturen op je telefoon. <span class="accent goudtekst">Ook zonder bereik.</span></h1>
     <p class="prijsregel"><span class="num">€&nbsp;20,65</span> per maand excl. btw (<span class="num">€&nbsp;24,99</span> incl.), alles erin.</p>
     <p class="lead">Ook planning, foto's en getekende werkbonnen. In de kelder werkt FABE gewoon door en synchroniseert zodra je weer bereik hebt.</p>
-    <div class="cta-row"><a class="knop goud" href="#meedoen">Gratis meedoen met de bèta</a><a class="knop glas" href="#zo-werkt-het">Zo werkt het</a></div>
+    <div class="cta-row"><a class="knop goud" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE">Gratis meedoen met de bèta</a><a class="knop glas" href="#zo-werkt-het">Zo werkt het</a></div>
+    <p class="cta-noot">Je krijgt binnen 24 uur de testlink via WhatsApp.</p>
     <dl class="feiten">
       <div><dt>Prijs incl. btw</dt><dd class="num">€&nbsp;24,99 / maand</dd></div>
       <div><dt>Jaarprijs incl. btw</dt><dd class="num">€&nbsp;249,90 / jaar</dd></div>
       <div><dt>Zonder bereik</dt><dd>Werkt door</dd></div>
       <div><dt>Voor</dt><dd>Android</dd></div>
     </dl>
-    <p class="feit-noot">iPhone volgt:&nbsp;<a href="mailto:info@getfabe.com?subject=FABE%20op%20iPhone">laat het weten</a></p>
+    <p class="feit-noot">iPhone volgt:&nbsp;<a href="https://wa.me/31659143689?text=Laat%20me%20weten%20als%20FABE%20er%20is%20voor%20iPhone">laat het weten</a></p>
   </div>
 
   <div class="demo" id="demo">
@@ -449,6 +470,10 @@
     <p class="sec-lead">Een voorbeeldklus en de factuur die eruit komt. Verzonnen namen en adressen, echte rekensom.</p>
     <div class="vakken" role="tablist" aria-label="Vakken" id="vakken"></div>
     <p class="vb-noot">Je eigen prijzen en omschrijvingen zet je één keer klaar in je sjablonen. Btw-verlegging en de Belgische tarieven zitten er ook in.</p>
+    <ul class="pdfs">
+      <li><a href="/voorbeeld/voorbeeldfactuur.pdf">Bekijk de voorbeeldfactuur (PDF)</a></li>
+      <li><a href="/voorbeeld/voorbeeldwerkbon.pdf">Bekijk de voorbeeldwerkbon (PDF)</a></li>
+    </ul>
   </div>
   <div class="stapel" role="tabpanel" id="vak-paneel" tabindex="0">
     <div class="vel vel-werkbon">
@@ -567,7 +592,7 @@
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#e0ab45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cloudback-up in de EU inbegrepen</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#e0ab45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Maandplan maandelijks opzegbaar, jaarplan per jaar. Je gegevens neem je mee</li>
     </ul>
-    <a class="knop goud" href="#meedoen">Start gratis in de bèta</a>
+    <a class="knop goud" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE">Start gratis in de bèta</a>
     <p class="compare">Een eenvoudige factuurtool kan goedkoper zijn, maar die staat niet op de werf: geen foto's bij de klus, geen getekende werkbon, niet zonder bereik.</p>
   </div>
 </div></section>
@@ -580,11 +605,12 @@
       <a class="knop donker" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE"><svg viewBox="0 0 24 24" fill="none" stroke="#f2efe9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4z"/></svg>App ons op WhatsApp</a>
       <a class="mail" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen"><svg viewBox="0 0 24 24" fill="none" stroke="#19191b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Mail info@getfabe.com</a>
     </div>
+    <div class="qr"><svg class="qr-code" viewBox="0 0 33 33" width="152" height="152" role="img" aria-label="QR-code naar getfabe.com" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fffdf8"/><path fill="#19191b" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM5 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM28 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1z"/></svg><span>Open op je telefoon</span></div>
   </div>
 </div></section>
 </main>
 
-<a class="knop goud vast" id="vast" href="#meedoen" tabindex="-1" aria-hidden="true">Meedoen</a>
+<a class="knop goud vast" id="vast" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE" tabindex="-1" aria-hidden="true">Meedoen</a>
 
 <footer><div class="wrap foot-in">
   <div>
@@ -592,6 +618,8 @@
     <p>Fix And Build Everywhere<br>Een product van ABACOR plus services<br>Zonnestein 196, 3332 NX Zwijndrecht (NL)<br>KvK 96044268 · BTW NL005185918B10</p>
   </div>
   <div class="foot-links">
+    <a href="/handleiding.html">Hulp</a>
+    <a href="/help/">Vragen over de app</a>
     <a href="/privacy.html">Privacybeleid</a>
     <a href="/voorwaarden.html">Gebruiksvoorwaarden</a>
     <a href="/cookies.html">Cookies</a>

@@ -140,6 +140,9 @@
   if (!T[taal]) { try { taal = localStorage.getItem('fabe-help-taal'); } catch (e) {} }
   if (!T[taal]) taal = (navigator.language || 'nl').slice(0, 2);
   if (!T[taal]) taal = 'nl';
+  // Alleen talen tonen waarvoor er tekst is; FR en EN gaven t = undefined en de pagina liep vast.
+  document.querySelectorAll('.talen button').forEach(b => { if (!T[b.dataset.taal]) b.remove(); });
+  if (document.querySelectorAll('.talen button').length < 2) document.querySelector('.talen')?.setAttribute('hidden', '');
 
   function zichtbaar(v) { return concept || !v.open; }
 

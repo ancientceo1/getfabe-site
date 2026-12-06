@@ -114,7 +114,8 @@
   .film{justify-self:center;width:100%;max-width:360px}
   .film-kader{position:relative;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:#1C1C1E}
   .film video,.film img{display:block;width:100%;height:100%;object-fit:cover}
-  .film-knop{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}
+  .film-knop{margin-top:12px;display:flex;justify-content:flex-end;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .film-knop button{min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);white-space:nowrap}
 
   /* Secties */
@@ -346,7 +347,7 @@
     <div class="film-kader">
       <img id="film-poster" src="img/hero-b-poster.webp" width="600" height="800" loading="lazy" decoding="async" alt="Een factuur maken in de kelder, zonder bereik: FABE maakt hem toch, en synchroniseert boven.">
     </div>
-    <div class="film-knop"><span>Filmpje van 18 seconden, zonder geluid</span><button type="button" id="film-pauze" hidden>Pauzeren</button></div>
+    <div class="film-knop"><span class="sr-only">Filmpje van 18 seconden, zonder geluid</span><button type="button" id="film-pauze" hidden>Pauzeren</button></div>
   </div>
 </div></section>
 

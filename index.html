@@ -29,8 +29,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://getfabe.com/#organisatie","name":"ABACOR plus services","url":"https://getfabe.com/","email":"info@getfabe.com","telephone":"+31659143689","vatID":"NL005185918B10","identifier":{"@type":"PropertyValue","propertyID":"KvK","value":"96044268"},"address":{"@type":"PostalAddress","streetAddress":"Zonnestein 196","postalCode":"3332 NX","addressLocality":"Zwijndrecht","addressCountry":"NL"}},{"@type":"SoftwareApplication","name":"FABE","alternateName":"Fix And Build Everywhere","operatingSystem":"Android","applicationCategory":"BusinessApplication","url":"https://getfabe.com/","description":"Klussen, offertes en facturen op je telefoon. Ook zonder bereik.","publisher":{"@id":"https://getfabe.com/#organisatie"},"offers":[{"@type":"Offer","name":"Maandplan","price":"24.99","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"24.99","priceCurrency":"EUR","valueAddedTaxIncluded":true,"billingDuration":"P1M"}},{"@type":"Offer","name":"Jaarplan","price":"249.90","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"249.90","priceCurrency":"EUR","valueAddedTaxIncluded":true,"billingDuration":"P1Y"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Werkt FABE echt zonder internet?","acceptedAnswer":{"@type":"Answer","text":"Ja, voor je werk op de werf. Klussen, offertes, facturen, foto's, werkbonnen en bonnetjes staan op je eigen telefoon en werken zonder bereik. Alleen inspreken, versturen, kaart en route, het weer en het downloaden van een vertaaltaal vragen bereik. Zodra er weer bereik is, synchroniseert alles vanzelf naar je cloudback-up."}},{"@type":"Question","name":"Is er een iPhone-versie?","acceptedAnswer":{"@type":"Answer","text":"FABE start op Android; een iPhone-versie staat op de planning. Laat via info@getfabe.com weten dat je interesse hebt. Dat bepaalt mee hoe snel hij er komt."}},{"@type":"Question","name":"Van wie zijn mijn gegevens?","acceptedAnswer":{"@type":"Answer","text":"Van jou. Je administratie staat op je eigen toestel en, met een account, versleuteld op servers in de EU (Frankfurt). Wij verkopen geen gegevens, tonen geen advertenties en gebruiken geen tracking of cookies (zie Cookies). Stap je eruit, dan neem je alles mee via de export."}},{"@type":"Question","name":"Kan ik maandelijks opzeggen?","acceptedAnswer":{"@type":"Answer","text":"Met het maandplan wel: je zegt per maand op, zonder opzegtermijn-trucs. Het jaarplan loopt per jaar. Tijdens de bèta betaal je niets. Opzeggen en terugbetaling staan in de gebruiksvoorwaarden."}},{"@type":"Question","name":"Kent FABE btw-verlegging en Belgische én Nederlandse btw?","acceptedAnswer":{"@type":"Answer","text":"Ja. FABE is gebouwd voor België en Nederland: btw-tarieven, btw-verlegging en documenten in het Nederlands en Frans zitten erin."}},{"@type":"Question","name":"Wat kost FABE?","acceptedAnswer":{"@type":"Answer","text":"€ 20,65 per maand excl. btw (€ 24,99 incl. btw), of € 206,53 per jaar excl. btw (€ 249,90 incl. btw). Alles inbegrepen, geen prijs per gebruiker en geen limiet op klussen of facturen."}},{"@type":"Question","name":"Vervangt FABE mijn boekhoudprogramma?","acceptedAnswer":{"@type":"Answer","text":"Nee. FABE maakt je offertes en facturen op de werf en houdt de doorlopende nummering bij; je boekhouder of boekhoudpakket doet de rest. Je haalt alles eruit via UBL (het e-factuurformaat dat de meeste pakketten inlezen) en via een CSV-export."}},{"@type":"Question","name":"Werkt het voor een klusbedrijf met een helper?","acceptedAnswer":{"@type":"Answer","text":"Ja. Er is geen prijs per gebruiker: één abonnement dekt je zaak. Gebruik voor nu één account per toestel. Twee toestellen die tegelijk dezelfde klus bewerken gaat goed, maar de laatste die synchroniseert wint. De app meldt dat dan."}},{"@type":"Question","name":"Voldoet FABE aan de factuureisen in Nederland en België?","acceptedAnswer":{"@type":"Answer","text":"FABE is voor beide landen gebouwd: doorlopende factuurnummering per jaar, de btw-tarieven van NL en BE, btw-verlegging voor werk in onroerend goed, en UBL-bestanden (Peppol BIS 3.0) die je boekhouder of je boekhoudpakket inleest. Let op voor België: sinds 1 januari 2026 moet een factuur tussen twee Belgische btw-plichtige ondernemingen via het Peppol-netwerk verstuurd worden. Versturen over Peppol vanuit FABE is gebouwd en gaat aan zodra de aansluiting via onze Peppol-dienstverlener rond is; tot dan loopt het via je boekhouder of je eigen Peppol-dienst. Ontvangen gaat niet via FABE. De verantwoordelijkheid voor je aangifte blijft bij jou en je boekhouder: FABE is een hulpmiddel, geen fiscaal advies."}}]}]}</script>
 <style>
   /* Lettertypes zelf gehost (geen verzoek naar een lettertypedienst). Licentie: fonts/OFL-*.txt. */
-  @font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
-  @font-face{font-family:Archivo;font-weight:900;font-display:swap;src:url(fonts/archivo-latin-900-normal.woff2) format("woff2")}
+  /* Subset: alleen de tekens van deze pagina + ASCII en NL/FR-accenten (F702). Nieuwe tekens in een kop = opnieuw subsetten.
+     Archivo: optional = nooit wisselen na de eerste paint (geen CLS); door de preload staat hij er meestal op tijd.
+     Inter: swap met een Arial-terugval op Inter-maten, zodat de wissel niets verschuift. */
+  @font-face{font-family:Archivo;font-weight:700;font-display:optional;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:Archivo;font-weight:900;font-display:optional;src:url(fonts/archivo-latin-900-normal.woff2) format("woff2")}
+  @font-face{font-family:"Inter terugval";src:local("Arial");ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%;size-adjust:107.4%}
   @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
   @font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
   @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
@@ -47,7 +51,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--tekst);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px;overflow-wrap:break-word;overflow-x:clip}
+  body{background:var(--bg);color:var(--tekst);font-family:Inter,"Inter terugval",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px;overflow-wrap:break-word;overflow-x:clip}
   a{color:var(--goud);text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   a,button,summary{touch-action:manipulation}
@@ -137,6 +141,10 @@
   .kaartje.k3{left:-110px;bottom:90px;border-color:var(--success)}
   .kaartje.k3 small{color:var(--success)}
   @media(max-width:1180px){.kaartje.k0,.kaartje.k3{left:-60px}.kaartje.k1,.kaartje.k2{right:-60px}}
+  @media(max-width:599.98px){
+    /* Zelfde beginstand als kantel(0) in het script (factor .55), zodat de telefoon bij het laden niet bijdraait. */
+    .toestel{transform:rotateX(2.75deg) rotateY(-6.05deg)}
+  }
   @media(max-width:600px){
     .kaartje{opacity:0;font-size:13px}
     .kaartje.k0,.kaartje.k3{left:-14px}.kaartje.k1,.kaartje.k2{right:-14px}
@@ -157,6 +165,8 @@
 
   /* Secties */
   section{padding:104px 0;border-bottom:1px solid var(--lijn)}
+  /* Lagere secties pas opmaken als ze in de buurt komen (F702 prestaties). */
+  #faq,#prijs,#meedoen,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
   h2{font-family:var(--kop);font-weight:900;font-size:clamp(2rem,4.4vw,3.75rem);line-height:1.02;letter-spacing:-.015em;max-width:20ch}
   .sec-lead{color:var(--zacht);font-size:1.08rem;margin-top:18px;max-width:58ch}
   .sec-lead a,details p a{text-decoration:underline;text-underline-offset:3px}

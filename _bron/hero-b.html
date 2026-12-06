@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Bron van het hero-B-filmpje (niet gepubliceerd: map begint met _)</title>
+<style>
+  /* Elk beeld is een functie van de tijd (render(t)), zodat opnemen per beeld
+     exact is. Opnemen: node _bron/neem-hero-b-op.mjs (zie dat bestand). */
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:600px;height:800px;overflow:hidden;background:#1C1C1E}
+  body{font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#EEEEEE;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:600px;height:800px;overflow:hidden;background:#222224}
+  .bereik{position:absolute;left:40px;top:40px;display:flex;align-items:center;gap:12px;font-size:20px;color:#ADADB0}
+  .balk{display:flex;align-items:flex-end;gap:4px;height:22px}
+  .balk i{display:block;width:6px;background:#48484C;border-radius:2px}
+  .balk i:nth-child(1){height:6px}.balk i:nth-child(2){height:11px}.balk i:nth-child(3){height:16px}.balk i:nth-child(4){height:22px}
+  .regel{position:absolute;left:40px;right:40px;top:104px;font-size:52px;font-weight:700;line-height:1.1}
+  .regel span{display:inline-block;margin-right:.24em;will-change:transform,opacity}
+  .chip{position:absolute;left:40px;top:236px;display:flex;align-items:center;gap:10px;font-size:20px;color:#ADADB0}
+  .chip b{width:12px;height:12px;border-radius:50%;background:#ADADB0;display:block}
+  .chip.groen b{background:#4CAF50}
+  .tel{position:absolute;left:160px;top:300px;width:280px;border:1px solid #48484C;border-radius:34px;padding:9px;background:#161618}
+  .scr{position:relative;width:260px;height:462px;border-radius:26px;overflow:hidden;background:#2A2A2C}
+  .scr>*{position:absolute;inset:0}
+  .scr img{width:100%;height:100%;object-fit:cover}
+  .fs{display:flex;flex-direction:column;background:#222224;font-size:12px;line-height:1.4}
+  .fs-status{height:26px}
+  .fs-kop{height:38px;display:flex;align-items:center;justify-content:center;background:#323235;font-weight:700;font-size:14px}
+  .fs-in{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .fs-nr{color:#ADADB0}.fs-klant{font-weight:600;font-size:13px}
+  .rij{display:flex;justify-content:space-between}
+  .rij span:last-child{font-variant-numeric:tabular-nums}
+  .som{display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid #48484C;color:#ADADB0}
+  .som .tot{color:#EEEEEE;font-weight:700;font-size:15px}
+  .knop{margin-top:auto;height:44px;border-radius:12px;background:#B5862A;color:#1C1C1E;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .eind{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+  .mark{width:84px;height:84px;background:#B5862A;border-radius:20px;display:flex;align-items:center;justify-content:center}
+  .eind h1{font-size:50px;line-height:1.1}
+  .eind p{font-size:22px;color:#ADADB0}
+  .zwart{position:absolute;inset:0;background:#1C1C1E;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bereik"><div class="balk" id="balk"><i></i><i></i><i></i><i></i></div><span id="bereik-tekst">Bereik</span></div>
+  <div class="regel" id="r0">In de kelder.</div>
+  <div class="regel" id="r1">Klus klaar. Factuur maken.</div>
+  <div class="regel" id="r2">Gewoon, zonder bereik.</div>
+  <div class="regel" id="r3">Boven: weer bereik.</div>
+  <div class="regel" id="r4">De klant scant en betaalt.</div>
+  <div class="chip" id="c-op"><b></b>Opgeslagen op je telefoon</div>
+  <div class="chip groen" id="c-sync"><b></b>Gesynchroniseerd</div>
+  <div class="tel" id="tel"><div class="scr">
+    <img id="s-klus" src="../img/klus-600.webp" alt="">
+    <div class="fs" id="s-fact">
+      <div class="fs-status"></div><div class="fs-kop">Factuur</div>
+      <div class="fs-in">
+        <div><div class="fs-nr">Factuur #014 · 2026</div><div class="fs-klant">Mevr. De Vries, Dordrecht</div></div>
+        <div class="rij" id="l0"><span>Jaarlijks onderhoud cv-ketel</span><span>€ 95,00</span></div>
+        <div class="rij" id="l1"><span>Arbeid (1,5 u)</span><span>€ 75,00</span></div>
+        <div class="rij" id="l2"><span>Ontstekingselektrode</span><span>€ 25,00</span></div>
+        <div class="som" id="som"><div class="rij"><span>Excl. btw</span><span>€ 195,00</span></div><div class="rij"><span>Btw 21%</span><span>€ 40,95</span></div><div class="rij tot"><span>Totaal</span><span id="tot">€ 235,95</span></div></div>
+        <div class="knop" id="knop">Betalen met QR</div>
+      </div>
+    </div>
+    <img id="s-bet" src="../img/betalen-600.webp" alt="">
+  </div></div>
+  <div class="eind" id="eind">
+    <div class="mark"><svg viewBox="0 0 72 72" width="54" height="54"><path d="M20 38 L31 49 L52 24" fill="none" stroke="#1C1C1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>FABE</h1>
+    <p>Klussen, offertes en facturen.<br>Ook zonder bereik.</p>
+  </div>
+  <div class="zwart" id="zwart"></div>
+</div>
+<script>
+  const DUUR = 18;
+  const $ = id => document.getElementById(id);
+  const klem = x => Math.max(0, Math.min(1, x));
+  const uit = x => 1 - Math.pow(1 - klem(x), 3);          // ease-out
+  const inUit = x => { x = klem(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const tussen = (t, a, b) => klem((t - a) / (b - a));
+
+  // Woorden per regel in spans (kinetische tekst: woord voor woord omhoog).
+  const REGELS = [['r0', 0.4, 2.0], ['r1', 2.3, 7.3], ['r2', 7.6, 9.8], ['r3', 10.0, 12.3], ['r4', 12.6, 14.8]];
+  REGELS.forEach(([id]) => { const el = $(id); el.innerHTML = el.textContent.split(' ').map(w => `<span>${w}</span>`).join(''); });
+
+  const zet = (el, o, y = 0, s = 1) => { el.style.opacity = o; el.style.transform = `translateY(${y}px) scale(${s})`; };
+
+  function render(t) {
+    // Regels: in woord voor woord, uit als geheel.
+    REGELS.forEach(([id, a, b]) => {
+      const el = $(id), weg = uit(tussen(t, b - .3, b));
+      el.style.opacity = 1 - weg; el.style.transform = `translateY(${-14 * weg}px)`;
+      [...el.children].forEach((w, i) => { const p = uit(tussen(t, a + i * .09, a + i * .09 + .5)); zet(w, p, 28 * (1 - p)); });
+    });
+    // Bereik: 4 balken, valt weg 0,8-1,8 s, komt terug 10,2-11,2 s.
+    const balken = t < 10.2 ? Math.round(4 * (1 - tussen(t, .8, 1.8))) : Math.round(4 * tussen(t, 10.2, 11.2));
+    [...$('balk').children].forEach((b, i) => b.style.background = i < balken ? '#EEEEEE' : '#48484C');
+    $('bereik-tekst').textContent = balken ? 'Bereik' : 'Geen bereik';
+    $('bereik-tekst').style.color = balken ? '#ADADB0' : '#EEEEEE';
+    zet($('c-op'), uit(tussen(t, 8.2, 8.6)) * (1 - uit(tussen(t, 9.5, 9.8))));
+    zet($('c-sync'), uit(tussen(t, 11.2, 11.6)) * (1 - uit(tussen(t, 12.0, 12.3))));
+    // Telefoon: omhoog bij 2,4 s, weg bij 14,8 s.
+    const tIn = uit(tussen(t, 2.4, 3.2)), tUit = inUit(tussen(t, 14.6, 15.3));
+    zet($('tel'), tIn * (1 - tUit), 120 * (1 - tIn) + 140 * tUit);
+    // Schermen: klus -> factuur (4,4 s) -> betalen (12,8 s).
+    const fIn = uit(tussen(t, 4.4, 4.8)), bIn = uit(tussen(t, 12.8, 13.2));
+    zet($('s-fact'), fIn, 0); $('s-fact').style.transform = `translateX(${24 * (1 - fIn)}px)`;
+    zet($('s-bet'), bIn, 0); $('s-bet').style.transform = `translateX(${24 * (1 - bIn)}px)`;
+    ['l0', 'l1', 'l2'].forEach((id, i) => { const p = uit(tussen(t, 5.0 + i * .5, 5.4 + i * .5)); zet($(id), p, 8 * (1 - p)); });
+    const sp = uit(tussen(t, 6.6, 7.0)); zet($('som'), sp, 8 * (1 - sp));
+    const tel = Math.round(23595 * inUit(tussen(t, 6.6, 7.4)));
+    $('tot').textContent = '€ ' + (tel / 100).toFixed(2).replace('.', ',');
+    zet($('knop'), uit(tussen(t, 7.4, 7.8)));
+    // Eindbeeld.
+    const e = uit(tussen(t, 15.4, 16.2)); zet($('eind'), e, 16 * (1 - e));
+    // In en uit vanuit donker, zodat de lus naadloos sluit.
+    $('zwart').style.opacity = Math.max(1 - tussen(t, 0, .5), tussen(t, 17.4, 18));
+  }
+  window.DUUR = DUUR; window.render = render;
+  render(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 0);
+  if (!new URLSearchParams(location.search).has('stil')) {
+    const s = performance.now(); (function lus() { render(((performance.now() - s) / 1000) % DUUR); requestAnimationFrame(lus); })();
+  }
+</script>
+</body>
+</html>

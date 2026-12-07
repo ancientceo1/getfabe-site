@@ -88,17 +88,17 @@
           "video": "V06",
           "nl": {
             "v": "Wat kost FABE en wat zit erin?",
-            "a": "Eén pakket, FABE Pro: € 24,99 per maand incl. btw (€ 20,65 excl. btw). Alles zit erin: klanten, agenda, offertes, facturen, werkbonnen, uren, handtekening, offline. Geen extra pakketten.",
-            "z": "prijs, kosten, abonnement, per maand, excl btw"
+            "a": "Eén pakket, FABE Pro: € 24,99 per maand incl. btw (€ 20,65 excl. btw), of € 249,90 per jaar incl. btw (€ 206,53 excl. btw). Alles zit erin: klanten, agenda, offertes, facturen, werkbonnen, uren, handtekening, offline. Geen extra pakketten.",
+            "z": "prijs, kosten, abonnement, per maand, per jaar, jaarplan, excl btw"
           }
         },
         {
           "nr": 10,
           "video": "V06",
           "nl": {
-            "v": "Werkt FABE in het Nederlands, Frans en Engels?",
-            "a": "Ja. De taal van de app kies je in Instellingen; documenten naar de klant gaan per klant in zijn eigen taal.",
-            "z": "taal, Frans, Engels, Belgisch, Wallonië"
+            "v": "Welke talen kent FABE?",
+            "a": "Nederlands, Frans, Engels, Duits, Pools, Roemeens, Turks, Bulgaars en Portugees. De taal van de app kies je in Instellingen → Taal; documenten naar de klant gaan per klant in zijn eigen taal (ook Arabisch).",
+            "z": "taal, talen, Frans, Engels, Duits, Pools, Roemeens, Turks, Bulgaars, Portugees, Arabisch, Belgisch, Wallonië"
           }
         },
         {
@@ -132,7 +132,7 @@
           "video": "V07",
           "nl": {
             "v": "Wat betekenen de vier kaarten bovenaan?",
-            "a": "Klussen vandaag, open offertes, openstaande facturen en achterstallige facturen. Tik op een kaart om de lijst te openen.",
+            "a": "Actief (klussen), offertes, te laat (facturen) en deze week (klussen). Tik op een kaart om de lijst te openen.",
             "z": "kaarten, cijfers, dashboard"
           }
         },
@@ -185,7 +185,7 @@
           "video": "V10",
           "nl": {
             "v": "Waar zie ik mijn klussen op de kaart?",
-            "a": "Agenda → kaarticoon rechtsboven. Je ziet de klussen van de gekozen dag met reistijd.",
+            "a": "Agenda → Weergave → Kaart. Je ziet de klussen van de gekozen dag met reistijd.",
             "z": "kaart, route, adres, navigatie"
           }
         },
@@ -202,9 +202,9 @@
           "nr": 20,
           "video": null,
           "nl": {
-            "v": "Hoe verplaats of annuleer ik een klus?",
-            "a": "Open de klus → Verplaatsen (nieuwe datum) of Annuleren. De klant kan een bericht krijgen.",
-            "z": "verzetten, annuleren, verschuiven"
+            "v": "Hoe verplaats ik een klus?",
+            "a": "Open de klus → Plan wijzigen en kies een nieuwe datum en tijd. Daarna kun je de klant een bericht sturen met Klant informeren. Wil je de planning laten vervallen: Planning wissen.",
+            "z": "verzetten, verplaatsen, verschuiven, plan wijzigen, planning wissen"
           }
         }
       ]
@@ -238,7 +238,7 @@
           "video": "V11",
           "nl": {
             "v": "Hoe zie ik alle klussen en facturen van één klant?",
-            "a": "Klantkaart → tabbladen Klussen, Offertes en Facturen.",
+            "a": "Open de klant bij Klanten. Onder Klussen van deze klant staan al zijn klussen; losse facturen staan apart onder Losse facturen.",
             "z": "historie, overzicht per klant"
           }
         }
@@ -264,7 +264,7 @@
           "video": "V02",
           "nl": {
             "v": "Hoe accepteert de klant een offerte?",
-            "a": "Door op het scherm te tekenen of via de link in de mail.",
+            "a": "Door op het scherm te tekenen. Stuurt hij een akkoord per mail of WhatsApp, zet dan zelf de status op Geaccepteerd.",
             "z": "akkoord, goedkeuren, accepteren"
           }
         },
@@ -308,7 +308,7 @@
           "video": "V14",
           "nl": {
             "v": "Kan ik een verstuurde factuur aanpassen?",
-            "a": "Nee, een verstuurde factuur ligt vast (wettelijk). Maak een creditfactuur en een nieuwe factuur.",
+            "a": "Nee, het nummer van een verstuurde factuur ligt vast. Is hij nooit echt bij de klant geweest, open hem dan en zet de status terug op Concept; daarna kun je hem weer aanpassen. Wel bij de klant? Maak een nieuwe factuur met de foute regels als min-bedrag, en daarna een factuur met de juiste bedragen.",
             "z": "wijzigen, fout, credit, corrigeren"
           }
         },
@@ -326,7 +326,7 @@
           "video": "V17",
           "nl": {
             "v": "Wat is Peppol en moet ik dat gebruiken?",
-            "a": "Peppol is het netwerk voor e-facturen tussen bedrijven. FABE maakt bij elke factuur het UBL-bestand dat een boekhoudpakket of Peppol-dienst kan inlezen (factuur → Verstuur als PDF → UBL-bestand delen). Rechtstreeks via Peppol versturen vanuit FABE zit er nog niet in. Laat het ons weten via WhatsApp, dan weten we hoeveel vakmensen erop wachten.",
+            "a": "Peppol is het netwerk voor e-facturen tussen bedrijven. In België is het sinds 1 januari 2026 verplicht voor facturen aan bedrijven. Activeer het eenmalig in Instellingen → Peppol; daarna kies je op een factuur aan een bedrijf Verstuur via Peppol. Dat werkt nu voor bedrijven in België. Facturen ontvangen via Peppol gaat nog niet via FABE. Het UBL-bestand delen (factuur → Verstuur als PDF → UBL-bestand delen) kan nog steeds.",
             "z": "Peppol, e-factuur, e-facturatie, UBL, verplicht, België, elektronische factuur"
           }
         },
@@ -335,7 +335,7 @@
           "video": "V18",
           "nl": {
             "v": "Hoe koppel ik mijn boekhouding?",
-            "a": "Instellingen → Koppelingen → Moneybird. Andere pakketten volgen.",
+            "a": "Instellingen → Moneybird → Koppel Moneybird. Andere pakketten volgen.",
             "z": "boekhouding, Moneybird, e-Boekhouden, export"
           }
         },
@@ -344,7 +344,7 @@
           "video": null,
           "nl": {
             "v": "Hoe zie ik mijn omzet en marge per maand?",
-            "a": "Facturen → Rapport → maand kiezen.",
+            "a": "Vandaag → tik de omzetkaart → Dagafrekening bekijken → tab Maand. Resultaten per klus staat op hetzelfde scherm.",
             "z": "rapport, omzet, maandoverzicht"
           }
         }
@@ -361,7 +361,7 @@
           "video": "V25",
           "nl": {
             "v": "Kan ik kosten zonder bon invoeren, zoals verzekering of telefoon?",
-            "a": "Ja: Instellingen → Kosten → + Kost. Kies een categorie of maak er een met + Nieuwe categorie, vul bedrag en btw in; een foto is niet nodig. Verzekering en bankkosten staan vanzelf op Geen btw.",
+            "a": "Ja: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten → + Kost. Kies een categorie of maak er een met + Nieuwe categorie, vul bedrag en btw in; een foto is niet nodig. Verzekering en bankkosten staan vanzelf op Geen btw.",
             "z": "verzekering, abonnement, telefoon, kosten zonder bon, categorie, algemene kosten, bankkosten, software"
           }
         },
@@ -370,7 +370,7 @@
           "video": "V25",
           "nl": {
             "v": "Hoe zie ik wat ik dit kwartaal aan btw moet betalen of terugkrijg?",
-            "a": "Je ziet per kwartaal of je btw moet betalen of terugkrijgt: Instellingen → Kosten, kies het kwartaal met de pijltjes. Je ziet de btw op je facturen, de btw op je kosten (voorbelasting) en het saldo: te betalen of terug te vragen. Het is een voorbereiding voor je btw-aangifte, geen aangifte; je inkomstenbelasting doet je boekhouder.",
+            "a": "Je ziet per kwartaal of je btw moet betalen of terugkrijgt: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten, kies het kwartaal met Vorig kwartaal en Volgend kwartaal. Je ziet de btw op je facturen, de btw op je kosten (voorbelasting) en het saldo: te betalen of terug te vragen. Het is een voorbereiding voor je btw-aangifte, geen aangifte; je inkomstenbelasting doet je boekhouder.",
             "z": "btw-aangifte, kwartaal, voorbelasting, terugvragen, btw betalen, belasting, saldo, aangifte"
           }
         },
@@ -388,7 +388,7 @@
           "video": "V25",
           "nl": {
             "v": "Hoe geef ik mijn bonnen aan mijn boekhouder?",
-            "a": "Je boekhouder krijgt alle bonnen van een kwartaal in één bestand: Instellingen → Kosten, kies het kwartaal en tik onderaan Exporteren. Je krijgt een zip met een CSV van de kosten en de foto's van je bonnen, te delen via WhatsApp of mail.",
+            "a": "Je boekhouder krijgt alle bonnen van een kwartaal in één bestand: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten, kies het kwartaal en tik onderaan Exporteren. Je krijgt een zip met een CSV van de kosten en de foto's van je bonnen, te delen via WhatsApp of mail.",
             "z": "boekhouder, export, exporteren, bonnen bewaren, bewijs, zip, CSV, inkoopboek"
           }
         }
@@ -440,7 +440,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe maak ik mijn materialen- en gereedschapslijst?",
-            "a": "Instellingen → Materialen of Gereedschap, per klustype, met inkoop- en verkoopprijs.",
+            "a": "Instellingen → Materiaaltemplates of Gereedschapstemplates, per klustype, met inkoop- en verkoopprijs.",
             "z": "materialen, prijslijst, gereedschap"
           }
         },
@@ -449,8 +449,8 @@
           "video": "V20",
           "nl": {
             "v": "Hoe wissel ik van taal?",
-            "a": "Instellingen → Taal → Nederlands, Frans of Engels.",
-            "z": "taal, Frans, Engels"
+            "a": "Instellingen → Taal en kies uit negen talen.",
+            "z": "taal, Frans, Engels, Duits, Pools, Roemeens, Turks, Bulgaars, Portugees"
           }
         },
         {
@@ -458,7 +458,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe stel ik mijn uurtarief en btw-tarieven in?",
-            "a": "Instellingen → Tarieven.",
+            "a": "Instellingen → Bedrijfsprofiel → Standaard uurtarief en Standaard BTW%.",
             "z": "uurtarief, 21%, 9%, 6%, btw"
           }
         }
@@ -546,9 +546,9 @@
           "nr": 51,
           "video": null,
           "nl": {
-            "v": "Hoe verander ik mijn wachtwoord of e-mail?",
-            "a": "Instellingen → Account.",
-            "z": "wachtwoord vergeten, e-mail wijzigen"
+            "v": "Hoe verander ik mijn wachtwoord?",
+            "a": "Wachtwoord vergeten? Open Instellingen → Account en back-up en tik op Wachtwoord vergeten?; je krijgt een mail met een link om een nieuw wachtwoord te kiezen.",
+            "z": "wachtwoord vergeten, wachtwoord wijzigen"
           }
         }
       ]
@@ -573,7 +573,7 @@
           "video": "V23",
           "nl": {
             "v": "Mijn factuur of klant is verdwenen",
-            "a": "Meestal is die nog niet gesynct vanaf een ander toestel. Instellingen → Sync → Nu syncen, met wifi aan. Doorzoek daarna het Archief.",
+            "a": "Meestal is die nog niet gesynct vanaf een ander toestel. Open Instellingen → Account en back-up en kijk of daar een recent \"Laatst gesynchroniseerd\" staat. Laat de app open met wifi aan en doorzoek daarna het Archief.",
             "z": "kwijt, weg, verdwenen"
           }
         },
@@ -582,8 +582,8 @@
           "video": "V23",
           "nl": {
             "v": "De sync blijft hangen of geeft een fout",
-            "a": "Sluit de app helemaal, open hem opnieuw, controleer de wifi en tik opnieuw Nu syncen. Lukt het niet: Instellingen → Help → Logboek sturen.",
-            "z": "sync fout, blijft laden"
+            "a": "Sluit de app helemaal, open hem opnieuw en controleer de wifi. Tik daarna in Instellingen → Account en back-up op Uploaden opnieuw starten. Lukt het niet: Instellingen → Hulp → Feedback geven.",
+            "z": "sync fout, blijft laden, uploaden opnieuw starten"
           }
         },
         {
@@ -609,8 +609,8 @@
           "video": "V24",
           "nl": {
             "v": "De kaart toont niets",
-            "a": "Zet de locatietoestemming aan. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
-            "z": "kaart leeg, locatie"
+            "a": "De kaart werkt alleen als je ingelogd bent: Instellingen → Account en back-up. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
+            "z": "kaart leeg, locatie, inloggen, account"
           }
         },
         {
@@ -618,8 +618,8 @@
           "video": null,
           "nl": {
             "v": "Hoe meld ik een fout?",
-            "a": "Instellingen → Help → Fout melden, met een schermafbeelding. Of via WhatsApp.",
-            "z": "bug, fout melden, contact"
+            "a": "Instellingen → Hulp → Feedback geven. Of via WhatsApp.",
+            "z": "bug, fout melden, feedback, contact"
           }
         }
       ]

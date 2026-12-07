@@ -88,8 +88,8 @@
           "video": "V06",
           "nl": {
             "v": "Wat kost FABE en wat zit erin?",
-            "a": "Eén pakket, FABE Pro: € 24,99 per maand incl. btw (€ 20,65 excl. btw). Alles zit erin: klanten, agenda, offertes, facturen, werkbonnen, uren, handtekening, offline. Geen extra pakketten.",
-            "z": "prijs, kosten, abonnement, per maand, excl btw"
+            "a": "Eén pakket, FABE Pro: € 24,99 per maand incl. btw (€ 20,65 excl. btw), of € 249,90 per jaar incl. btw (€ 206,53 excl. btw). Alles zit erin: klanten, agenda, offertes, facturen, werkbonnen, uren, handtekening, offline. Geen extra pakketten.",
+            "z": "prijs, kosten, abonnement, per maand, per jaar, jaarplan, excl btw"
           }
         },
         {
@@ -308,7 +308,7 @@
           "video": "V14",
           "nl": {
             "v": "Kan ik een verstuurde factuur aanpassen?",
-            "a": "Nee, een verstuurde factuur ligt vast (wettelijk). Maak een creditfactuur en een nieuwe factuur.",
+            "a": "Nee, het nummer van een verstuurde factuur ligt vast. Is hij nooit echt bij de klant geweest, open hem dan en zet de status terug op Concept; daarna kun je hem weer aanpassen. Wel bij de klant? Maak een nieuwe factuur met de foute regels als min-bedrag, en daarna een factuur met de juiste bedragen.",
             "z": "wijzigen, fout, credit, corrigeren"
           }
         },
@@ -440,7 +440,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe maak ik mijn materialen- en gereedschapslijst?",
-            "a": "Instellingen → Materialen of Gereedschap, per klustype, met inkoop- en verkoopprijs.",
+            "a": "Instellingen → Materiaaltemplates of Gereedschapstemplates, per klustype, met inkoop- en verkoopprijs.",
             "z": "materialen, prijslijst, gereedschap"
           }
         },
@@ -609,8 +609,8 @@
           "video": "V24",
           "nl": {
             "v": "De kaart toont niets",
-            "a": "Zet de locatietoestemming aan. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
-            "z": "kaart leeg, locatie"
+            "a": "De kaart werkt alleen als je ingelogd bent: Instellingen → Account en back-up. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
+            "z": "kaart leeg, locatie, inloggen, account"
           }
         },
         {

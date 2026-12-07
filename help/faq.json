@@ -96,8 +96,8 @@
           "nr": 10,
           "video": "V06",
           "nl": {
-            "v": "Werkt FABE in het Nederlands, Frans en Engels?",
-            "a": "Ja. De taal van de app kies je in Instellingen; documenten naar de klant gaan per klant in zijn eigen taal.",
+            "v": "Welke talen kent FABE?",
+            "a": "Nederlands, Frans, Engels, Duits, Pools, Roemeens, Turks, Bulgaars en Portugees. De taal van de app kies je in Instellingen → Taal; documenten naar de klant gaan per klant in zijn eigen taal (ook Arabisch).",
             "z": "taal, Frans, Engels, Belgisch, Wallonië"
           }
         },
@@ -132,7 +132,7 @@
           "video": "V07",
           "nl": {
             "v": "Wat betekenen de vier kaarten bovenaan?",
-            "a": "Klussen vandaag, open offertes, openstaande facturen en achterstallige facturen. Tik op een kaart om de lijst te openen.",
+            "a": "Actieve klussen, openstaande offertes, te late facturen en klussen deze week. Tik op een kaart om de lijst te openen.",
             "z": "kaarten, cijfers, dashboard"
           }
         },
@@ -185,7 +185,7 @@
           "video": "V10",
           "nl": {
             "v": "Waar zie ik mijn klussen op de kaart?",
-            "a": "Agenda → kaarticoon rechtsboven. Je ziet de klussen van de gekozen dag met reistijd.",
+            "a": "Agenda → Weergave: Kaart. Je ziet de klussen van de gekozen dag met reistijd.",
             "z": "kaart, route, adres, navigatie"
           }
         },
@@ -203,7 +203,7 @@
           "video": null,
           "nl": {
             "v": "Hoe verplaats of annuleer ik een klus?",
-            "a": "Open de klus → Verplaatsen (nieuwe datum) of Annuleren. De klant kan een bericht krijgen.",
+            "a": "Open de klus → Inplannen en kies een nieuwe datum; FABE vraagt of de klant een bericht krijgt (Klant informeren).",
             "z": "verzetten, annuleren, verschuiven"
           }
         }
@@ -238,7 +238,7 @@
           "video": "V11",
           "nl": {
             "v": "Hoe zie ik alle klussen en facturen van één klant?",
-            "a": "Klantkaart → tabbladen Klussen, Offertes en Facturen.",
+            "a": "Open de klant: onder Klussen van deze klant staan al zijn klussen met hun offertes en facturen; losse facturen staan apart onder Losse facturen.",
             "z": "historie, overzicht per klant"
           }
         }
@@ -264,7 +264,7 @@
           "video": "V02",
           "nl": {
             "v": "Hoe accepteert de klant een offerte?",
-            "a": "Door op het scherm te tekenen of via de link in de mail.",
+            "a": "Door op het scherm te tekenen. Stuurt hij een akkoord per mail of WhatsApp, zet dan de status op Geaccepteerd.",
             "z": "akkoord, goedkeuren, accepteren"
           }
         },
@@ -335,7 +335,7 @@
           "video": "V18",
           "nl": {
             "v": "Hoe koppel ik mijn boekhouding?",
-            "a": "Instellingen → Koppelingen → Moneybird. Andere pakketten volgen.",
+            "a": "Instellingen → Moneybird → Koppel Moneybird. Andere pakketten volgen.",
             "z": "boekhouding, Moneybird, e-Boekhouden, export"
           }
         },
@@ -344,7 +344,7 @@
           "video": null,
           "nl": {
             "v": "Hoe zie ik mijn omzet en marge per maand?",
-            "a": "Facturen → Rapport → maand kiezen.",
+            "a": "Vandaag → tik de omzetkaart → Dagafrekening bekijken → tab Maand. Marge per klus staat onder Resultaten per klus.",
             "z": "rapport, omzet, maandoverzicht"
           }
         }
@@ -361,7 +361,7 @@
           "video": "V25",
           "nl": {
             "v": "Kan ik kosten zonder bon invoeren, zoals verzekering of telefoon?",
-            "a": "Ja: Instellingen → Kosten → + Kost. Kies een categorie of maak er een met + Nieuwe categorie, vul bedrag en btw in; een foto is niet nodig. Verzekering en bankkosten staan vanzelf op Geen btw.",
+            "a": "Ja: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten → + Kost. Kies een categorie of maak er een met + Nieuwe categorie, vul bedrag en btw in; een foto is niet nodig. Verzekering en bankkosten staan vanzelf op Geen btw.",
             "z": "verzekering, abonnement, telefoon, kosten zonder bon, categorie, algemene kosten, bankkosten, software"
           }
         },
@@ -370,7 +370,7 @@
           "video": "V25",
           "nl": {
             "v": "Hoe zie ik wat ik dit kwartaal aan btw moet betalen of terugkrijg?",
-            "a": "Je ziet per kwartaal of je btw moet betalen of terugkrijgt: Instellingen → Kosten, kies het kwartaal met de pijltjes. Je ziet de btw op je facturen, de btw op je kosten (voorbelasting) en het saldo: te betalen of terug te vragen. Het is een voorbereiding voor je btw-aangifte, geen aangifte; je inkomstenbelasting doet je boekhouder.",
+            "a": "Je ziet per kwartaal of je btw moet betalen of terugkrijgt: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten, kies het kwartaal met de pijltjes. Je ziet de btw op je facturen, de btw op je kosten (voorbelasting) en het saldo: te betalen of terug te vragen. Het is een voorbereiding voor je btw-aangifte, geen aangifte; je inkomstenbelasting doet je boekhouder.",
             "z": "btw-aangifte, kwartaal, voorbelasting, terugvragen, btw betalen, belasting, saldo, aangifte"
           }
         },
@@ -388,7 +388,7 @@
           "video": "V25",
           "nl": {
             "v": "Hoe geef ik mijn bonnen aan mijn boekhouder?",
-            "a": "Je boekhouder krijgt alle bonnen van een kwartaal in één bestand: Instellingen → Kosten, kies het kwartaal en tik onderaan Exporteren. Je krijgt een zip met een CSV van de kosten en de foto's van je bonnen, te delen via WhatsApp of mail.",
+            "a": "Je boekhouder krijgt alle bonnen van een kwartaal in één bestand: Vandaag → tik de omzetkaart → Dagafrekening bekijken → Kosten, kies het kwartaal en tik onderaan Exporteren. Je krijgt een zip met een CSV van de kosten en de foto's van je bonnen, te delen via WhatsApp of mail.",
             "z": "boekhouder, export, exporteren, bonnen bewaren, bewijs, zip, CSV, inkoopboek"
           }
         }
@@ -440,7 +440,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe maak ik mijn materialen- en gereedschapslijst?",
-            "a": "Instellingen → Materialen of Gereedschap, per klustype, met inkoop- en verkoopprijs.",
+            "a": "Instellingen → Materiaaltemplates of Gereedschapstemplates, per klustype, met inkoop- en verkoopprijs.",
             "z": "materialen, prijslijst, gereedschap"
           }
         },
@@ -449,7 +449,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe wissel ik van taal?",
-            "a": "Instellingen → Taal → Nederlands, Frans of Engels.",
+            "a": "Instellingen → Taal en kies uit negen talen.",
             "z": "taal, Frans, Engels"
           }
         },
@@ -458,7 +458,7 @@
           "video": "V20",
           "nl": {
             "v": "Hoe stel ik mijn uurtarief en btw-tarieven in?",
-            "a": "Instellingen → Tarieven.",
+            "a": "Instellingen → Bedrijfsprofiel → Standaard uurtarief en Standaard BTW%. Per klant kan een afgesproken uurtarief.",
             "z": "uurtarief, 21%, 9%, 6%, btw"
           }
         }
@@ -547,7 +547,7 @@
           "video": null,
           "nl": {
             "v": "Hoe verander ik mijn wachtwoord of e-mail?",
-            "a": "Instellingen → Account.",
+            "a": "Wachtwoord: Instellingen → Account en back-up → Wachtwoord vergeten? en volg de link in je mail. Je e-mailadres wijzigen kan niet in de app; app ons via WhatsApp.",
             "z": "wachtwoord vergeten, e-mail wijzigen"
           }
         }
@@ -573,7 +573,7 @@
           "video": "V23",
           "nl": {
             "v": "Mijn factuur of klant is verdwenen",
-            "a": "Meestal is die nog niet gesynct vanaf een ander toestel. Instellingen → Sync → Nu syncen, met wifi aan. Doorzoek daarna het Archief.",
+            "a": "Meestal is die nog niet gesynct vanaf een ander toestel. Open Instellingen → Account en back-up, kijk of er \"Laatst gesynchroniseerd\" staat en laat de app open met wifi aan. Doorzoek daarna het Archief.",
             "z": "kwijt, weg, verdwenen"
           }
         },
@@ -582,7 +582,7 @@
           "video": "V23",
           "nl": {
             "v": "De sync blijft hangen of geeft een fout",
-            "a": "Sluit de app helemaal, open hem opnieuw, controleer de wifi en tik opnieuw Nu syncen. Lukt het niet: Instellingen → Help → Logboek sturen.",
+            "a": "Sluit de app helemaal, open hem opnieuw en controleer de wifi. Tik in Instellingen → Account en back-up op Uploaden opnieuw starten. Lukt het niet: Instellingen → Hulp → Feedback geven.",
             "z": "sync fout, blijft laden"
           }
         },
@@ -609,7 +609,7 @@
           "video": "V24",
           "nl": {
             "v": "De kaart toont niets",
-            "a": "Zet de locatietoestemming aan. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
+            "a": "Log in met je account (Instellingen → Account en back-up); de weekkaart werkt alleen met een account. Zonder internet laadt de kaart niet; de klusadressen zie je wel.",
             "z": "kaart leeg, locatie"
           }
         },
@@ -618,7 +618,7 @@
           "video": null,
           "nl": {
             "v": "Hoe meld ik een fout?",
-            "a": "Instellingen → Help → Fout melden, met een schermafbeelding. Of via WhatsApp.",
+            "a": "Instellingen → Hulp → Feedback geven. Of via WhatsApp.",
             "z": "bug, fout melden, contact"
           }
         }

@@ -114,7 +114,9 @@
   .demo{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:480px}
   .demo::before{content:"";position:absolute;left:50%;top:44%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,179,67,.26),rgba(233,179,67,.08) 55%,rgba(233,179,67,0));pointer-events:none;z-index:0}
   .buhne{position:relative;z-index:1;perspective:1400px;padding:8px 0}
-  .toestel{width:290px;max-width:calc(100vw - 96px);padding:10px;border-radius:44px;background:#0e0e0f;border:2px solid var(--rand);box-shadow:40px 60px 90px rgba(0,0,0,.6),inset -2px -2px 0 #6b655a,0 0 120px rgba(233,179,67,.18);transform:rotateX(5deg) rotateY(-11deg);transition:transform 1.4s var(--ease-in-out)}
+  .toestel{width:290px;max-width:calc(100vw - 96px);padding:10px;border-radius:44px;background:#0e0e0f;border:2px solid var(--rand);position:relative;isolation:isolate;box-shadow:inset -2px -2px 0 #6b655a;transform:rotateX(5deg) rotateY(-11deg);transition:transform 1.4s var(--ease-in-out)}
+  /* F702-SCHADUWLAAG: schaduw en gloed in een eigen laag. Die wordt één keer gerasterd en draait mee, in plaats van bij elke kanteling opnieuw geschilderd te worden. Hij valt buiten het toestel, dus z-index -1 binnen de context van .toestel verbergt niets. */
+  .toestel::before{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:40px 60px 90px rgba(0,0,0,.6),0 0 120px rgba(233,179,67,.18);pointer-events:none;z-index:-1;will-change:transform}
   .scherm{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#222224}
   .laag{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(18px) scale(.98);transition:opacity .6s var(--ease-out),transform .9s var(--ease-out),visibility 0s linear .6s}
   .laag.terug{transform:translateX(-18px) scale(.98)}
@@ -190,7 +192,8 @@
   .status-k.betaald{border-color:var(--success)}
   .status-k.betaald small{color:var(--success)}
   .vast-tel{position:sticky;top:100px}
-  .vast-tel .toestel{width:100%;max-width:none;transform:none;transition:none;box-shadow:30px 40px 80px rgba(0,0,0,.55),inset -2px -2px 0 #6b655a,0 0 90px rgba(233,179,67,.14)}
+  .vast-tel .toestel{width:100%;max-width:none;transform:none;transition:none}
+  .vast-tel .toestel::before{box-shadow:30px 40px 80px rgba(0,0,0,.55),0 0 90px rgba(233,179,67,.14)}
   .vast-tel .laag{transform:translateY(14px)}
   .vast-tel .laag.terug{transform:translateY(-14px)}
   .vast-tel .laag.aan{transform:none}

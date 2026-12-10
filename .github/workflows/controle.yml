@@ -1,0 +1,14 @@
+# Controle op elke PR: JSON moet kloppen en elke interne link of afbeelding moet bestaan.
+# De branchbeveiliging op main eist deze check (naam: controle).
+name: controle
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node _bron/controle.mjs

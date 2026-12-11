@@ -240,20 +240,25 @@
   .vel-bon{position:absolute;z-index:1;right:-18px;bottom:0;width:170px;height:190px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;transform:rotate(6deg);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--inkt-zacht)}
   .vel-bon b{color:var(--inkt)}
   @media(max-width:600px){.vel-factuur{padding:22px 18px}.vel-bon{right:-4px;width:150px}.vel-werkbon{width:88%}}
-  .fact-kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .fact-kop b{font-family:var(--kop);font-weight:900;font-size:1.6rem}
-  .fact-kop span{color:#5b564c}
-  .partijen{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:.82rem;color:#5b564c;margin-bottom:16px}
-  .partijen b{display:block;color:var(--inkt);font-weight:600}
-  .partijen>div>i{display:block;font-style:normal;color:var(--bruin);font-size:.78rem}
+  /* De factuur volgt de opmaak van de factuur die de app zelf maakt (voorbeeldfactuur.pdf): bedrijf bovenaan, nummer en data, regels, totaal, betaalkader. */
+  .fact-van{font-size:.8rem;line-height:1.45;color:#3b372f;margin-bottom:18px}
+  .fact-van b{display:block;font-size:1.25rem;line-height:1.3;font-weight:700;color:#b5862a}
+  .fact-nr{font-weight:700;margin-bottom:8px}
+  .fact-klus{font-weight:700;margin:14px 0 8px}
+  .fact-betaal{margin-top:18px;padding:12px 14px;border:1px solid #d8b56a;border-radius:6px;font-size:.8rem;line-height:1.5;color:#3b372f}
+  .fact-betaal span{display:inline-block;min-width:92px;color:#5b564c}
+  .partijen{font-size:.86rem;line-height:1.7;color:#2b2822}
+  .partijen p+p{margin-top:8px}
   .fact{width:100%;border-collapse:collapse;margin-top:4px}
-  .fact th{color:#5b564c;font-weight:400;font-size:.82rem;text-align:left;padding:0 0 8px;border-bottom:2px solid var(--inkt)}
+  .fact{font-size:.84rem}
+  .fact th{color:var(--inkt);font-weight:700;font-size:.8rem;text-align:left;padding:0 0 8px;border-bottom:1px solid #cfc8b8}
   .fact td{padding:8px 0;border-top:1px solid #e3dccb;vertical-align:top}
+  .fact tbody tr:first-child td{border-top:0}
   .fact td small{display:block;color:#5b564c;font-size:.82rem}
   .fact td+td,.fact th+th{text-align:right;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .fact tfoot td{border-top:0;padding:4px 0;color:var(--inkt-zacht)}
   .fact tfoot tr:first-child td{border-top:1px solid #d9d0bd;padding-top:12px}
-  .fact tfoot .tot td{color:var(--inkt);font-family:var(--kop);font-weight:900;font-size:1.25rem}
+  .fact tfoot .tot td{color:var(--inkt);font-weight:700;font-size:1rem;border-top:2px solid var(--inkt);padding-top:8px}
   .fact-clausule{font-size:.8rem;color:#5b564c;margin-top:12px}
 
   /* 6. Functies */
@@ -482,13 +487,16 @@
     </div>
     <div class="vel vel-bon" aria-hidden="true"><b>BON BOUWMARKT</b><span>Bedrag gelezen</span><span>Btw gelezen</span></div>
     <div class="vel vel-factuur">
-      <div class="fact-kop"><b>Factuur</b><span id="vb-nr"></span></div>
+      <div class="fact-van" id="vb-van"></div>
+      <div class="fact-nr" id="vb-nr"></div>
       <div class="partijen" id="vb-partijen"></div>
+      <div class="fact-klus" id="vb-klus"></div>
       <table class="fact">
-        <thead><tr><th scope="col">Omschrijving</th><th scope="col">Bedrag excl. btw</th></tr></thead>
+        <thead><tr><th scope="col">Omschrijving</th><th scope="col">Aantal</th><th scope="col">Prijs</th><th scope="col">Totaal</th></tr></thead>
         <tbody id="vb-regels"></tbody>
         <tfoot id="vb-som"></tfoot>
       </table>
+      <div class="fact-betaal">Gelieve te betalen binnen de vermelde termijn, met vermelding van het factuurnummer.<br><span>IBAN</span>NL91ABNA0417164300<br><span>Mededeling</span><b id="vb-med"></b></div>
       <p class="fact-clausule" id="vb-clausule" hidden></p>
     </div>
   </div>
@@ -773,11 +781,14 @@
     document.getElementById('vb-titel').textContent = v.klus;
     document.getElementById('vb-klant').textContent = v.klant[0] + ', ' + v.klant[2].replace(/^\d{4}( [A-Z]{2})? /, '');
     document.getElementById('vb-vast').innerHTML = v.vast.map(x => `<li><span>${x}</span></li>`).join('');
-    document.getElementById('vb-nr').textContent = `#${v.nr} · 2026`;
-    const blok = (kop, r) => `<div><i>${kop}</i><b>${r[0]}</b>${r.slice(1).join('<br>')}</div>`;
-    document.getElementById('vb-partijen').innerHTML = blok('Van', v.van) + blok('Aan', v.klant) + blok('Factuurdatum', [v.datum]) + blok('Leverdatum', [v.lever]);
-    document.getElementById('vb-regels').innerHTML = v.regels.map(r => `<tr><td>${r[0]}<small>${r[1]} × ${eur(r[3])}</small></td><td>${eur(r[2] * r[3])}</td></tr>`).join('');
-    document.getElementById('vb-som').innerHTML = `<tr><td>Totaal excl. btw</td><td>${eur(s.ex)}</td></tr><tr><td>Btw 21%</td><td>${eur(s.btw)}</td></tr><tr class="tot"><td>Totaal incl. btw</td><td>${eur(s.in)}</td></tr>`;
+    const nr = `2026-0${v.nr}`;
+    document.getElementById('vb-nr').textContent = nr;
+    document.getElementById('vb-med').textContent = nr;
+    document.getElementById('vb-van').innerHTML = `<b>${v.van[0]}</b>${v.van.slice(1).join('<br>')}`;
+    document.getElementById('vb-partijen').innerHTML = `<p>Datum: ${v.datum}<br>Leverdatum: ${v.lever}</p><p>${v.klant[0]}<br>${v.klant[1]}, ${v.klant[2]}</p>`;
+    document.getElementById('vb-klus').textContent = v.klus;
+    document.getElementById('vb-regels').innerHTML = v.regels.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${eur(r[3])}</td><td>${eur(r[2] * r[3])}</td></tr>`).join('');
+    document.getElementById('vb-som').innerHTML = `<tr><td colspan="3">Subtotaal excl. btw</td><td>${eur(s.ex)}</td></tr><tr><td colspan="3">BTW (21%)</td><td>${eur(s.btw)}</td></tr><tr class="tot"><td colspan="3">Totaal incl. btw</td><td>${eur(s.in)}</td></tr>`;
     const cl = document.getElementById('vb-clausule');
     cl.hidden = !v.noot; cl.textContent = v.noot || '';
   };

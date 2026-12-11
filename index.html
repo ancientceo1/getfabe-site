@@ -97,7 +97,7 @@
 
   /* 1. Hero */
   /* clip: de gloed achter de telefoon (620 px) maakte op een telefoon de hele pagina 505 px breed (uitgezoomd); body-clip helpt daar niet. */
-  header{position:relative;overflow-x:clip;border-bottom:1px solid var(--lijn)}
+  header{position:relative;overflow:clip;border-bottom:1px solid var(--lijn);background-image:radial-gradient(800px 500px at 0% 110%,rgba(233,179,67,.06),transparent 70%)}
   .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
   .kicker{color:var(--zacht);font-size:.98rem;margin-bottom:18px}
   h1{font-family:var(--kop);font-weight:900;font-size:clamp(2.5rem,5.6vw,5rem);line-height:.98;letter-spacing:-.02em;max-width:14ch}
@@ -115,6 +115,8 @@
   /* De telefoon in de hero: draait per stap naar de kaart die erbij hoort. */
   .demo{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:480px}
   .demo::before{content:"";position:absolute;left:50%;top:44%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,179,67,.26),rgba(233,179,67,.08) 55%,rgba(233,179,67,0));pointer-events:none;z-index:0}
+  /* Achtergrond van de hero (keuze eigenaar 11/12, geen ruitjes): breed warm licht vanaf de telefoon. Alleen op brede schermen; op een telefoon blijft het de kleine gloed hierboven. */
+  @media(min-width:961px){.demo::before{width:1800px;height:1240px;margin:-620px 0 0 -900px;background:radial-gradient(closest-side,rgba(233,179,67,.17),rgba(233,179,67,.06) 45%,rgba(233,179,67,0) 70%)}}
   .buhne{position:relative;z-index:1;perspective:1400px;padding:8px 0}
   .toestel{width:290px;max-width:calc(100vw - 96px);padding:10px;border-radius:44px;background:#0e0e0f;border:2px solid var(--rand);position:relative;isolation:isolate;box-shadow:inset -2px -2px 0 #6b655a;transform:rotateX(5deg) rotateY(-11deg);transition:transform 1.4s var(--ease-in-out)}
   /* F702-SCHADUWLAAG: schaduw en gloed in een eigen laag. Die wordt één keer gerasterd en draait mee, in plaats van bij elke kanteling opnieuw geschilderd te worden. Hij valt buiten het toestel, dus z-index -1 binnen de context van .toestel verbergt niets. */
@@ -353,7 +355,7 @@
 </div></nav>
 
 <main id="inhoud">
-<header class="ruit"><div class="wrap hero">
+<header><div class="wrap hero">
   <div class="hero-tekst">
     <p class="kicker">Voor de vakman met een eigen zaak in België en Nederland</p>
     <h1>Klussen, offertes en facturen op je telefoon. <span class="accent goudtekst">Ook zonder bereik.</span></h1>

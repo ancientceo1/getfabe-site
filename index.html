@@ -243,13 +243,24 @@
   /* Echt papier: wit vel met rechte hoeken, fijne vezel, licht dat over het vel verloopt en een strakke schaduw op tafel. */
   .stapel{--vezel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23v)'/%3E%3C/svg%3E");}
   .vel{color:var(--inkt);border-radius:1px;background:var(--vezel),linear-gradient(100deg,#fdfdfb,#f6f5f0 70%,#efeee8);box-shadow:0 1px 1px rgba(0,0,0,.35),0 10px 16px -8px rgba(0,0,0,.6),0 34px 50px -22px rgba(0,0,0,.55)}
-  .vel-werkbon{width:78%;padding:20px 22px 64px;transform:rotate(-3deg);font-size:.88rem}
-  .vel-werkbon .vb-titel{font-weight:600;font-size:1rem;margin-top:6px}
-  .vel-werkbon .vb-klant{color:var(--inkt-zacht)}
-  .vel-werkbon ul{list-style:none;margin-top:8px;color:var(--inkt-zacht)}
-  .vel-werkbon li{display:flex;gap:8px}
-  .vel-werkbon li::before{content:"✓";color:#2e7d32;font-weight:700}
-  .vel-werkbon svg{display:block;width:150px;height:auto;margin-top:6px}
+  /* De werkbon is het document zoals de app het maakt: bedrijf en titel bovenaan, klant, klus, notities, foto's en de handtekening van de klant. */
+  .vel-werkbon{width:78%;padding:22px 24px 70px;transform:rotate(-3deg);font-size:.84rem;line-height:1.5;color:#2b2822;
+    background:linear-gradient(180deg,transparent calc(58% - 9px),rgba(0,0,0,.04) calc(58% - 1px),rgba(0,0,0,.08) 58%,rgba(255,255,255,.9) calc(58% + 1px),transparent calc(58% + 9px)),var(--vezel),linear-gradient(100deg,#fdfdfb,#f6f5f0 70%,#efeee8)}
+  .wb-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .wb-kop .fact-van{margin-bottom:10px;font-size:.74rem}
+  .wb-kop .fact-van b{font-size:1.02rem}
+  .wb-titel{text-align:right;white-space:nowrap;font-size:.76rem;color:#5a554b}
+  .wb-titel b{display:block;font-family:var(--kop);font-size:1.2rem;line-height:1.2;color:var(--inkt)}
+  .wb-klant{border-top:1px solid #d9d5c9;padding-top:8px}
+  .wb-klus{margin-top:8px;font-weight:700;color:var(--inkt)}
+  .vel-werkbon ul{list-style:none;color:#4a463d}
+  .vel-werkbon li{display:flex;gap:7px}
+  .vel-werkbon li::before{content:"–"}
+  .wb-fotos{display:flex;gap:5px;margin-top:10px}.wb-fotos[hidden]{display:none}
+  .wb-fotos i{flex:1;aspect-ratio:4/3;background:url(img/wb-fotos.webp) 0 0/400% 100%}
+  .wb-fotos i:nth-child(2){background-position:33.333% 0}.wb-fotos i:nth-child(3){background-position:66.667% 0}.wb-fotos i:nth-child(4){background-position:100% 0}
+  .wb-teken{display:flex;align-items:flex-end;gap:10px;margin-top:8px;font-size:.72rem;color:#6a655b}
+  .wb-teken svg{display:block;width:112px;height:auto;flex:none}
   .vel-kop{font-family:var(--kop);font-weight:700;font-size:1.05rem}
   .status{display:inline-block;margin-top:6px;background:var(--success);color:#19191b;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px}
   .vel-factuur{position:relative;z-index:2;margin-top:-52px;padding:28px;transform:rotate(-1.2deg);font-size:.9rem;
@@ -530,12 +541,12 @@
   </div>
   <div class="stapel" role="tabpanel" id="vak-paneel" tabindex="0">
     <div class="vel vel-werkbon">
-      <div class="vel-kop">Werkbon</div>
-      <p class="vb-titel" id="vb-titel"></p>
-      <p class="vb-klant" id="vb-klant"></p>
-      <span class="status">Klaar</span>
+      <div class="wb-kop"><div class="fact-van" id="wb-van"></div><p class="wb-titel"><b>Werkbon</b><span id="wb-datum"></span></p></div>
+      <p class="wb-klant" id="vb-klant"></p>
+      <p class="wb-klus" id="vb-titel"></p>
       <ul id="vb-vast"></ul>
-      <svg viewBox="0 0 290 120" aria-hidden="true"><path d="M20 84C27 54 37 22 45 20C54 18 44 66 53 80C58 60 67 28 75 27C84 26 73 72 86 80C98 87 103 58 113 60C122 62 106 84 120 82C133 80 134 56 145 59C153 61 141 83 153 80C164 77 165 60 175 61C184 62 171 83 185 80C199 77 209 62 226 57M34 101C96 91 176 97 268 83" fill="none" stroke="#19191b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="wb-fotos" id="wb-fotos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wb-teken"><svg viewBox="0 0 290 120" aria-hidden="true"><path d="M20 84C27 54 37 22 45 20C54 18 44 66 53 80C58 60 67 28 75 27C84 26 73 72 86 80C98 87 103 58 113 60C122 62 106 84 120 82C133 80 134 56 145 59C153 61 141 83 153 80C164 77 165 60 175 61C184 62 171 83 185 80C199 77 209 62 226 57M34 101C96 91 176 97 268 83" fill="none" stroke="#19191b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="wb-getekend"></span></div>
     </div>
     <div class="vel-bon" aria-hidden="true"><div class="bon-in"><span>Radiatorkraan recht</span><span>1 x 24,95<b>24,95</b></span><span class="bon-tot">TOTAAL<b>EUR 55,75</b></span><span>BTW 21%<b>9,68</b></span><span>Excl. BTW<b>46,07</b></span><span class="bon-lijn">PIN<b>55,75</b></span><i></i><em>Bedankt en tot ziens</em></div></div>
     <div class="vel vel-factuur">
@@ -592,7 +603,7 @@
     <p class="sec-lead">Klussen, offertes, facturen, foto's en werkbonnen staan op je telefoon zelf. Je werkt door, en zodra je boven weer bereik hebt, zet FABE alles in je cloudback-up.</p>
     <ul class="zb-lijst">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#e0ab45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Zonder bereik: klus openen, factuur maken, foto's, werkbon laten tekenen</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#a8a39a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Met bereik: versturen, inspreken, kaart en route, het weer, een taal downloaden om te vertalen</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#e0ab45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Met bereik: versturen, inspreken, kaart en route, het weer, een taal downloaden om te vertalen</span></li>
     </ul>
   </div>
   <div class="film" id="film">
@@ -860,7 +871,11 @@
     if (focus) tabs[i].focus();
     document.getElementById('vak-paneel').setAttribute('aria-labelledby', 'vak-' + i);
     document.getElementById('vb-titel').textContent = v.klus;
-    document.getElementById('vb-klant').textContent = v.klant[0] + ', ' + v.klant[2].replace(/^\d{4}( [A-Z]{2})? /, '');
+    document.getElementById('vb-klant').innerHTML = v.klant[0] + '<br>' + v.klant[1] + ', ' + v.klant[2];
+    document.getElementById('wb-van').innerHTML = `<b>${v.van[0]}</b>${v.van.slice(1, 3).join('<br>')}`;
+    document.getElementById('wb-datum').textContent = 'Datum: ' + v.lever;
+    document.getElementById('wb-getekend').textContent = 'Getekend door: ' + v.klant[0] + ' — ' + v.lever;
+    document.getElementById('wb-fotos').hidden = i !== 0;   // de foto's horen bij de lekkage van het eerste voorbeeld
     document.getElementById('vb-vast').innerHTML = v.vast.map(x => `<li><span>${x}</span></li>`).join('');
     const nr = `2026-0${v.nr}`;
     document.getElementById('vb-nr').textContent = nr;

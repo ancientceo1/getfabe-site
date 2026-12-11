@@ -366,6 +366,15 @@
   /* Slotblok in goud */
   .slot{padding:0 0 104px;border-bottom:0}
   .slot-blok{padding:72px 32px;border-radius:32px;background:linear-gradient(135deg,var(--goud-1) 0%,var(--goud-2) 45%,var(--goud-3) 100%);color:var(--inkt);border:1px solid #f4cf74;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 50px 100px rgba(233,179,67,.16);text-align:center;display:flex;flex-direction:column;align-items:center}
+  /* Geen streepje boven en onder het slotblok; het blok zelf krijgt diepte: licht linksboven, diep amber rechtsonder,
+     een schuine glans, het FABE-vinkje groot als watermerk en drie feiten onder de knoppen. */
+  #prijs,#meedoen{border-bottom:0}
+  .slot-blok{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(90% 130% at 0% 0%,#ffeeb4 0%,rgba(255,238,180,0) 46%),radial-gradient(80% 120% at 100% 100%,#a5680f 0%,rgba(165,104,15,0) 58%),linear-gradient(135deg,var(--goud-1) 0%,var(--goud-2) 45%,var(--goud-3) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,74,6,.35),0 50px 100px rgba(233,179,67,.2)}
+  .slot-blok::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.3) 41%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 60%)}
+  .slot-blok::after{content:"";position:absolute;z-index:-1;right:-4%;bottom:-34%;width:min(46%,460px);aspect-ratio:1;opacity:.1;transform:rotate(-8deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M16 38 L30 52 L56 20' fill='none' stroke='%2319191b' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .slot-feiten{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:30px;font-weight:600;font-size:.98rem;color:#2b2312}
+  .slot-feiten li{display:flex;align-items:center;gap:8px}
+  .slot-feiten li::before{content:"";width:20px;height:20px;border-radius:50%;background:#19191b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4 8.6 13.4 14.5 6.9' fill='none' stroke='%23f4cf74' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;flex:none}
   .slot-blok h2{color:var(--inkt);margin:0 auto}
   .slot-blok p{margin:18px auto 32px;max-width:52ch;font-size:1.08rem;color:#2b2312}
   .slot-blok .cta-row{justify-content:center}
@@ -653,6 +662,7 @@
       <a class="knop donker" href="https://wa.me/31659143689?text=Ik%20wil%20meedoen%20met%20de%20b%C3%A8ta%20van%20FABE"><svg viewBox="0 0 24 24" fill="none" stroke="#f2efe9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4z"/></svg>App ons op WhatsApp</a>
       <a class="mail" href="mailto:info@getfabe.com?subject=Ik%20wil%20de%20b%C3%A8ta%20testen"><svg viewBox="0 0 24 24" fill="none" stroke="#19191b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Mail info@getfabe.com</a>
     </div>
+    <ul class="slot-feiten"><li>Gratis tijdens de bèta</li><li>Geen betaalgegevens nodig</li><li>Je gegevens neem je altijd mee</li></ul>
   </div>
 </div></section>
 </main>

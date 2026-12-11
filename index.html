@@ -277,23 +277,25 @@
   /* 6. Functies */
   .functies{display:flex;flex-direction:column;gap:24px;margin-top:48px}
   .goudblok{padding:44px 40px;border-radius:24px;background:linear-gradient(135deg,var(--goud-1) 0%,#e0ab45 45%,#c58a1f 100%);color:var(--inkt);border:1px solid #f4cf74;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 40px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:280px}
-  /* Geen bereik, levend: de balkjes zoeken één voor één naar signaal, vallen weg en de rode streep trekt erdoorheen. Loopt alleen als het blok in beeld is. */
-  .goudblok svg{width:76px;height:76px;padding:14px;border-radius:20px;background:#19191b;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.35);overflow:visible}
-  .goudblok svg rect{fill:#f6e9c8;opacity:.28}
-  .goudblok svg path{stroke:#ff5a4f;stroke-dasharray:26;stroke-dashoffset:0}
-  .goudblok.leeft svg{animation:gb-schok 4.4s infinite}
-  .goudblok.leeft svg rect{animation:gb-1 4.4s infinite}
+  /* Geen bereik zoals een telefoon het echt toont: de balkjes vallen één voor één weg en maken plaats voor het teken
+     dat een Samsung in de statusbalk zet als er geen netwerk is (cirkel met een streep). Wit, zoals in de statusbalk; loopt alleen in beeld. */
+  .goudblok svg{width:76px;height:76px;padding:14px;border-radius:20px;background:#19191b;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.35)}
+  .goudblok svg rect{fill:#f4f1ea}
+  .goudblok svg .gb-balk{opacity:0}
+  .goudblok svg .gb-geen{fill:none;stroke:#f4f1ea;stroke-width:2.1;stroke-linecap:round;transform-origin:12px 12px}
+  .goudblok.leeft svg .gb-balk{animation:gb-balk 5.2s infinite}
+  .goudblok.leeft svg rect{animation:gb-1 5.2s infinite}
   .goudblok.leeft svg rect:nth-child(2){animation-name:gb-2}
   .goudblok.leeft svg rect:nth-child(3){animation-name:gb-3}
   .goudblok.leeft svg rect:nth-child(4){animation-name:gb-4}
-  .goudblok.leeft svg path{animation:gb-streep 4.4s infinite}
-  @keyframes gb-1{0%,2%{opacity:.28}7%,36%{opacity:1}42%,100%{opacity:.28}}
-  @keyframes gb-2{0%,10%{opacity:.28}15%,36%{opacity:1}42%,100%{opacity:.28}}
-  @keyframes gb-3{0%,18%{opacity:.28}23%,36%{opacity:1}42%,100%{opacity:.28}}
-  @keyframes gb-4{0%,26%{opacity:.28}31%,36%{opacity:1}42%,100%{opacity:.28}}
-  @keyframes gb-streep{0%,38%{stroke-dashoffset:26;opacity:1}47%,93%{stroke-dashoffset:0;opacity:1}99%,100%{stroke-dashoffset:0;opacity:0}}
-  @keyframes gb-schok{0%,40%,52%,100%{transform:none}43%{transform:translateX(-2px)}46%{transform:translateX(2px)}49%{transform:translateX(-1px)}}
-  @media (prefers-reduced-motion:reduce){.goudblok.leeft svg,.goudblok.leeft svg *{animation:none}}
+  .goudblok.leeft svg .gb-geen{animation:gb-geen 5.2s infinite}
+  @keyframes gb-balk{0%,44%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}
+  @keyframes gb-4{0%,8%{opacity:1}12%,100%{opacity:.2}}
+  @keyframes gb-3{0%,18%{opacity:1}22%,100%{opacity:.2}}
+  @keyframes gb-2{0%,28%{opacity:1}32%,100%{opacity:.2}}
+  @keyframes gb-1{0%,38%{opacity:1}42%,100%{opacity:.2}}
+  @keyframes gb-geen{0%,47%{opacity:0;transform:scale(.6)}53%{opacity:1;transform:scale(1.12)}57%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+  @media (prefers-reduced-motion:reduce){.goudblok.leeft svg *{animation:none}}
   .goudblok h3{font-weight:900;font-size:clamp(2rem,3.6vw,3rem);line-height:1.02}
   .goudblok p{max-width:56ch;font-size:1.1rem}
   .paneel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center;padding:40px;border-radius:24px;background:var(--kaart);border:1px solid #38383b;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px rgba(0,0,0,.4)}
@@ -536,7 +538,7 @@
   <p class="sec-lead"><b>Gebouwd voor de vakman die zijn eigen zaak runt: klussen, offertes, facturen, materialen en uren op één telefoon, en het blijft werken zonder bereik op de werf.</b> Grote knoppen, één duidelijke actie per scherm.</p>
   <div class="functies">
     <div class="goudblok">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><g><rect x="2" y="15" width="3.4" height="5" rx="1"/><rect x="7.4" y="11.5" width="3.4" height="8.5" rx="1"/><rect x="12.8" y="8" width="3.4" height="12" rx="1"/><rect x="18.2" y="4" width="3.4" height="16" rx="1"/></g><path d="M3 3.5 21 21.5" fill="none" stroke="#19191b" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g class="gb-balk"><rect x="2" y="15" width="3.4" height="5" rx="1"/><rect x="7.4" y="11.5" width="3.4" height="8.5" rx="1"/><rect x="12.8" y="8" width="3.4" height="12" rx="1"/><rect x="18.2" y="4" width="3.4" height="16" rx="1"/></g><g class="gb-geen"><circle cx="12" cy="12" r="8.4"/><path d="M6.1 6.1 17.9 17.9"/></g></svg>
       <h3>Werkt ook in de kruipruimte</h3>
       <p>Klussen, offertes, facturen, foto's, werkbonnen en bonnetjes staan op je eigen telefoon. Zonder bereik werk je gewoon door; zodra er weer bereik is, gaat alles naar je cloudback-up.</p>
     </div>

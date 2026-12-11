@@ -222,6 +222,15 @@ function uitslag(gl, prog) {
 export function maak({ doek, raak, beelden, rustig = false, opTik = () => {}, opSleep = () => {} }) {
   const gl = doek.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, stencil: false });
   if (!gl) throw new Error('geen WebGL2');
+  // Gladde randen. Op een scherm met weinig beeldpunten (gewone laptop of monitor) tekenen we het doek op dubbele maat
+  // en laat de browser het verkleinen: dan zijn de rand van het toestel en de glans op het metaal geen trapjes meer.
+  // Telefoons houden hun eigen maat (hooguit 2), daar zijn de beeldpunten al fijn genoeg en telt elke milliseconde.
+  const muisScherm = matchMedia('(pointer:fine)').matches, glad = !!(gl.getContextAttributes() || {}).antialias;
+  const tekenSchaal = () => {
+    const d = window.devicePixelRatio || 1;
+    const s = muisScherm && d < 2 ? Math.min(d * 2, 3) : Math.min(d, 2);
+    return glad ? s : Math.min(s * 1.5, 3);   // geeft de videokaart geen kantvervaging, dan nog wat ruimer tekenen
+  };
 
   /* --- toestand --- */
   let model, tel, schaduw, vaoTel, vaoSchaduw, textuur = [], scherp = null, scherpte = 0;   // gevuld bij de opbouw, onderaan
@@ -240,7 +249,7 @@ export function maak({ doek, raak, beelden, rustig = false, opTik = () => {}, op
     const b = raak.offsetWidth, h = raak.offsetHeight;
     if (!b || !h) return;
     const mx = Math.max(28, Math.min(120, (document.documentElement.clientWidth - b) / 2)), boven = 70, onder = 170;
-    const links = raak.offsetLeft - mx, top = raak.offsetTop - boven, nieuweDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const links = raak.offsetLeft - mx, top = raak.offsetTop - boven, nieuweDpr = tekenSchaal();
     // Niets veranderd (bijvoorbeeld alleen de adresbalk die in- of uitschuift tijdens scrollen): niets doen, dus ook niet tekenen.
     if (breed === b + 2 * mx && hoog === h + boven + onder && dpr === nieuweDpr && doek.style.left === links + 'px' && doek.style.top === top + 'px') return;
     breed = b + 2 * mx; hoog = h + boven + onder; midX = breed / 2; midY = boven + h / 2; pxEenheid = b / 2 / HW; dpr = nieuweDpr;

@@ -226,7 +226,9 @@
   .vakken button[aria-selected="true"]{color:var(--op-goud);background:linear-gradient(180deg,var(--goud-1),var(--goud-2) 46%,var(--goud-3));border-color:#f4cf74;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #8a5f12,0 8px 20px rgba(233,179,67,.3)}
   .vb-noot{color:var(--zacht);font-size:.92rem;margin-top:22px;max-width:52ch}
   .stapel{position:relative;padding:8px 6px 40px}
-  .vel{background:var(--vel);color:var(--inkt);border-radius:6px;box-shadow:0 2px 0 #d9d0bd,0 30px 60px rgba(0,0,0,.5)}
+  /* Echt papier: wit vel met rechte hoeken, fijne vezel, licht dat over het vel verloopt en een strakke schaduw op tafel. */
+  .stapel{--vezel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23v)'/%3E%3C/svg%3E");}
+  .vel{color:var(--inkt);border-radius:1px;background:var(--vezel),linear-gradient(100deg,#fdfdfb,#f6f5f0 70%,#efeee8);box-shadow:0 1px 1px rgba(0,0,0,.35),0 10px 16px -8px rgba(0,0,0,.6),0 34px 50px -22px rgba(0,0,0,.55)}
   .vel-werkbon{width:78%;padding:20px 22px 64px;transform:rotate(-3deg);font-size:.88rem}
   .vel-werkbon .vb-titel{font-weight:600;font-size:1rem;margin-top:6px}
   .vel-werkbon .vb-klant{color:var(--inkt-zacht)}
@@ -236,9 +238,20 @@
   .vel-werkbon svg{display:block;width:150px;height:auto;margin-top:6px}
   .vel-kop{font-family:var(--kop);font-weight:700;font-size:1.05rem}
   .status{display:inline-block;margin-top:6px;background:var(--success);color:#19191b;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px}
-  .vel-factuur{position:relative;z-index:2;margin-top:-52px;padding:28px;transform:rotate(-1.2deg);box-shadow:0 2px 0 #d9d0bd,0 50px 90px rgba(0,0,0,.6);font-size:.9rem}
-  .vel-bon{position:absolute;z-index:1;right:-18px;bottom:0;width:170px;height:190px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;transform:rotate(6deg);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--inkt-zacht)}
-  .vel-bon b{color:var(--inkt)}
+  .vel-factuur{position:relative;z-index:2;margin-top:-52px;padding:28px;transform:rotate(-1.2deg);font-size:.9rem;
+    /* in drieën gevouwen geweest, zoals een factuur uit een envelop */
+    background:linear-gradient(180deg,transparent calc(33.3% - 10px),rgba(0,0,0,.035) calc(33.3% - 1px),rgba(0,0,0,.07) 33.3%,rgba(255,255,255,.9) calc(33.3% + 1px),transparent calc(33.3% + 9px),transparent calc(67% - 10px),rgba(0,0,0,.04) calc(67% - 1px),rgba(0,0,0,.08) 67%,rgba(255,255,255,.9) calc(67% + 1px),transparent calc(67% + 9px)),linear-gradient(180deg,rgba(0,0,0,0) 33.3%,rgba(0,0,0,.022) 33.3%,rgba(0,0,0,.022) 67%,rgba(0,0,0,0) 67%),var(--vezel),linear-gradient(100deg,#fdfdfb,#f6f5f0 70%,#efeee8)}
+  /* De kassabon: smal thermisch papier met kartelrand, grijze druk en een krul in de lengte. */
+  .vel-bon{position:absolute;z-index:1;right:-14px;bottom:0;width:168px;height:300px;transform:rotate(5deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)) drop-shadow(0 12px 12px rgba(0,0,0,.45))}
+  .bon-in{height:100%;padding:14px 13px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;font:10.5px/1.5 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#4a4b52;
+    background:linear-gradient(180deg,rgba(0,0,0,.06),transparent 12%,transparent 62%,rgba(0,0,0,.05) 71.6%,rgba(0,0,0,.1) 72%,rgba(255,255,255,.7) 72.6%,transparent 76%,transparent 90%,rgba(0,0,0,.07)),linear-gradient(90deg,rgba(0,0,0,.05),transparent 22%,transparent 74%,rgba(0,0,0,.07)),var(--vezel),#eeeeea;
+    -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/7px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/7px 100%}
+  .bon-in span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+  .bon-in .bon-tot{font-size:13px;font-weight:700;color:#35363c;border-top:1px dashed #8a8b90;margin-top:3px;padding-top:3px}
+  .bon-in .bon-lijn{border-top:1px dashed #8a8b90;margin-top:3px;padding-top:3px}
+  .bon-in i{display:block;height:22px;margin:7px 14px 2px;opacity:.8;background:repeating-linear-gradient(90deg,#35363c 0 1px,transparent 1px 3px,#35363c 3px 5px,transparent 5px 6px,#35363c 6px 7px,transparent 7px 10px,#35363c 10px 13px,transparent 13px 14px)}
+  .bon-in em{font-style:normal;text-align:center}
+  .stapel{padding-bottom:150px}
   @media(max-width:600px){.vel-factuur{padding:22px 18px}.vel-bon{right:-4px;width:150px}.vel-werkbon{width:88%}}
   /* De factuur volgt de opmaak van de factuur die de app zelf maakt (voorbeeldfactuur.pdf): bedrijf bovenaan, nummer en data, regels, totaal, betaalkader. */
   .fact-van{font-size:.8rem;line-height:1.45;color:#3b372f;margin-bottom:18px}
@@ -485,7 +498,7 @@
       <ul id="vb-vast"></ul>
       <svg viewBox="0 0 290 120" aria-hidden="true"><path d="M20 84C27 54 37 22 45 20C54 18 44 66 53 80C58 60 67 28 75 27C84 26 73 72 86 80C98 87 103 58 113 60C122 62 106 84 120 82C133 80 134 56 145 59C153 61 141 83 153 80C164 77 165 60 175 61C184 62 171 83 185 80C199 77 209 62 226 57M34 101C96 91 176 97 268 83" fill="none" stroke="#19191b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div class="vel vel-bon" aria-hidden="true"><b>BON BOUWMARKT</b><span>Bedrag gelezen</span><span>Btw gelezen</span></div>
+    <div class="vel-bon" aria-hidden="true"><div class="bon-in"><span>Radiatorkraan recht</span><span>1 x 24,95<b>24,95</b></span><span class="bon-tot">TOTAAL<b>EUR 55,75</b></span><span>BTW 21%<b>9,68</b></span><span>Excl. BTW<b>46,07</b></span><span class="bon-lijn">PIN<b>55,75</b></span><i></i><em>Bedankt en tot ziens</em></div></div>
     <div class="vel vel-factuur">
       <div class="fact-van" id="vb-van"></div>
       <div class="fact-nr" id="vb-nr"></div>

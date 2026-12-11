@@ -110,7 +110,19 @@
   @media(min-width:1180px){.feiten{grid-template-columns:repeat(4,auto);gap:8px 28px}}
   .feit-noot{color:var(--dof);font-size:.9rem;margin-top:12px}
   .feit-noot a{display:inline-flex;align-items:center;min-height:48px}
-  @media(max-width:960px){.hero{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:64px}}
+  @media(max-width:960px){.hero{grid-template-columns:1fr;gap:0;padding-top:32px;padding-bottom:64px}
+    /* Het toestel direct na de knoppen, zodat het op het eerste scherm al te zien is; uitleg en feiten volgen eronder. */
+    .hero-tekst{display:contents}
+    .hero .kicker{margin-bottom:12px}
+    .hero .prijsregel{margin-top:16px}
+    .hero .cta-row{margin-top:20px}
+    .hero .demo{order:1;margin-top:28px}
+    .hero .lead{order:2;margin:36px 0 0}
+    .hero .feiten{order:3;margin-top:28px}
+    .hero .feit-noot{order:4}
+  }
+  /* Op een groot scherm met genoeg hoogte is de telefoon een vijfde groter. */
+  @media(min-width:961px) and (min-height:840px){.hero .toestel{width:348px}.hero .demo{max-width:560px}}
 
   /* De telefoon in de hero: draait per stap naar de kaart die erbij hoort. */
   .demo{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:480px}
@@ -153,8 +165,8 @@
   .kaartje.k2 small{color:var(--goud)}
   .kaartje.k3{bottom:90px;border-color:var(--success)}
   .kaartje.k3 small{color:var(--success)}
-  /* Smaller dan 1400 px is er naast de telefoon te weinig plek: het rechterkaartje viel buiten beeld (gemeten op 1181 en 1280 px) of stond tegen de rand (13 px over op 1366). Eén kaartje, op de bovenrand. */
-  @media(max-width:1399.98px){
+  /* Smaller dan 1440 px is er naast de (sinds 11/12 grotere) telefoon te weinig plek: het rechterkaartje viel buiten beeld (gemeten op 1181 en 1280 px) of stond tegen de rand (13 px over op 1366). Eén kaartje, op de bovenrand. */
+  @media(max-width:1439.98px){
     .buhne{padding-top:50px}
     .kaartje{opacity:0;font-size:13px}
     .kaartje.k0,.kaartje.k1,.kaartje.k2,.kaartje.k3{left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%) scale(.95);transform-origin:center bottom}
@@ -362,6 +374,7 @@
 
   footer{padding:48px 0 96px;color:var(--dof);font-size:.88rem;border-top:1px solid var(--lijn)}
   .foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .sec-lead a,details p a{padding-block:12px}
   .foot-links{display:flex;gap:0 20px;flex-wrap:wrap}
   .foot-links a{color:var(--dof);display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
   @media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--tekst)}}
@@ -369,8 +382,6 @@
   .skip:focus{top:16px}
 
   /* Vaste knop: verschijnt na de hero, weg bij het slotblok. */
-  .vast{position:fixed;right:16px;bottom:16px;z-index:60;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
-  .vast.zicht{opacity:1;transform:none;pointer-events:auto}
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -644,7 +655,6 @@
 </div></section>
 </main>
 
-<a class="knop goud vast" id="vast" href="#meedoen" tabindex="-1" aria-hidden="true">Meedoen</a>
 
 <footer><div class="wrap foot-in">
   <div>
@@ -682,7 +692,7 @@
   const VAN_BE = ['Peeters Verwarming', 'Stationsstraat 21', '9000 Gent', 'Btw BE 0123.456.789'];
   // Het betaalscherm en het cv-voorbeeld delen deze klus: € 235,95.
   const VAKKEN = [
-    { vak: 'Loodgieter', klus: 'Lekkage onder de gootsteen', klant: ['Fam. Bakker', 'Lindelaan 4', '3312 BC Dordrecht'], van: VAN_NL('Loodgieterswerk'), nr: '031', datum: '12-11-2026', lever: '11-11-2026',
+    { vak: 'Loodgieter', klus: 'Lekkage onder de gootsteen', klant: ['Fam. Bakker', 'Lindelaan 4', '3312 BC Dordrecht'], van: VAN_NL('Loodgieterswerk'), nr: '031', datum: '06-11-2026', lever: '06-11-2026',
       vast: ['2 foto\'s voor, 2 na', 'Werkbon getekend door de klant'],
       regels: [['Arbeid', '1,5 u', 1.5, 5500], ['Sifon', '1', 1, 1850], ['Voorrijkosten', '1', 1, 3500]] },
     { vak: 'Elektricien', klus: 'Groepenkast uitbreiden', klant: ['Dhr. Jansen', 'Molenstraat 17', '4201 CX Gorinchem'], van: VAN_NL('Elektrotechniek'), nr: '032', datum: '14-11-2026', lever: '13-11-2026',
@@ -854,13 +864,8 @@
     toonPrijs();
   }));
 
-  /* ---------- Vaste knop ---------- */
-  const vast = document.getElementById('vast');
-  let voorbijHero = false, bijMeedoen = false;
-  const zet = () => { const z = voorbijHero && !bijMeedoen; vast.classList.toggle('zicht', z); vast.tabIndex = z ? 0 : -1; vast.setAttribute('aria-hidden', !z); };
+  /* ---------- Geen-bereik-teken loopt alleen in beeld ---------- */
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { voorbijHero = !e.isIntersecting && e.boundingClientRect.top < 0; zet(); }).observe(document.querySelector('header'));
-    new IntersectionObserver(([e]) => { bijMeedoen = e.isIntersecting; zet(); }).observe(document.getElementById('meedoen'));
     const gb = document.querySelector('.goudblok');
     if (gb) new IntersectionObserver(([e]) => gb.classList.toggle('leeft', e.isIntersecting)).observe(gb);
   }
@@ -875,12 +880,12 @@
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
     video.poster = 'img/hero-b-poster.webp';
     video.setAttribute('aria-label', document.getElementById('film-poster').alt);
-    video.innerHTML = '<source src="img/hero-b.webm" type="video/webm"><source src="img/hero-b.mp4" type="video/mp4">';
-    document.getElementById('film-poster').replaceWith(video);
+    video.innerHTML = '<source src="img/hero-b.webm" type="video/webm"><source src="img/hero-b.mp4" type="video/mp4">'; video.load();
+    const poster = document.getElementById('film-poster');
     const knop = document.getElementById('film-pauze');
     knop.hidden = false;
     // autoplay alleen is niet genoeg in elke browser; blokkeert hij toch, dan blijft het posterbeeld met een afspeelknop.
-    video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+    video.addEventListener('canplay', () => { poster.replaceWith(video); video.play().catch(() => {}); }, { once: true });
     video.addEventListener('play', () => knop.textContent = 'Pauzeren');
     video.addEventListener('pause', () => knop.textContent = 'Afspelen');
     knop.onclick = () => { zelfGepauzeerd = !video.paused; zelfGepauzeerd ? video.pause() : video.play().catch(() => {}); };

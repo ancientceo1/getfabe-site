@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" href="fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/toestel3d.js">
+<script>if(window.WebGL2RenderingContext)document.documentElement.classList.add('gl')</script>
 <meta name="theme-color" content="#121110">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='16' fill='%23B5862A'/%3E%3Cpath d='M20 38 L31 49 L52 24' fill='none' stroke='%231C1C1E' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -117,6 +119,19 @@
   .toestel{width:290px;max-width:calc(100vw - 96px);padding:10px;border-radius:44px;background:#0e0e0f;border:2px solid var(--rand);position:relative;isolation:isolate;box-shadow:inset -2px -2px 0 #6b655a;transform:rotateX(5deg) rotateY(-11deg);transition:transform 1.4s var(--ease-in-out)}
   /* F702-SCHADUWLAAG: schaduw en gloed in een eigen laag. Die wordt één keer gerasterd en draait mee, in plaats van bij elke kanteling opnieuw geschilderd te worden. Hij valt buiten het toestel, dus z-index -1 binnen de context van .toestel verbergt niets. */
   .toestel::before{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:40px 60px 90px rgba(0,0,0,.6),0 0 120px rgba(233,179,67,.18);pointer-events:none;z-index:-1;will-change:transform}
+  /* F702-3D: de telefoon als echt 3D-model (js/toestel3d.js, WebGL2). .gl staat op <html> zodra de browser het kan.
+     Het toestel blijft dan onzichtbaar op zijn plek: het bepaalt de maat, krijgt de aanrakingen en houdt de
+     schermbeschrijvingen voor schermlezers. Lukt het model niet, dan gaat .gl eraf en staat de telefoon hierboven er weer. */
+  .doek{position:absolute;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s var(--ease-out)}
+  .gl .doek.aan{opacity:1}
+  .gl .buhne{perspective:none}
+  .gl #toestel{opacity:0;transform:none!important;transition:none;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}
+  .gl #toestel.sleept{cursor:grabbing}
+  .gl #toestel::before{display:none}
+  .gl #toestel img{pointer-events:none;-webkit-user-drag:none}
+  .demo-voet{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}
+  .wenk{display:none;color:var(--dof);font-size:.88rem;line-height:1.45;text-align:center}
+  .gl .wenk{display:block}
   .scherm{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#222224}
   .laag{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(18px) scale(.98);transition:opacity .6s var(--ease-out),transform .9s var(--ease-out),visibility 0s linear .6s}
   .laag.terug{transform:translateX(-18px) scale(.98)}
@@ -136,8 +151,8 @@
   .kaartje.k2 small{color:var(--goud)}
   .kaartje.k3{bottom:90px;border-color:var(--success)}
   .kaartje.k3 small{color:var(--success)}
-  /* Smaller dan 1181 px is er naast de telefoon geen plek: één kaartje, op de bovenrand. */
-  @media(max-width:1180px){
+  /* Smaller dan 1400 px is er naast de telefoon te weinig plek: het rechterkaartje viel buiten beeld (gemeten op 1181 en 1280 px) of stond tegen de rand (13 px over op 1366). Eén kaartje, op de bovenrand. */
+  @media(max-width:1399.98px){
     .buhne{padding-top:50px}
     .kaartje{opacity:0;font-size:13px}
     .kaartje.k0,.kaartje.k1,.kaartje.k2,.kaartje.k3{left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%) scale(.95);transform-origin:center bottom}
@@ -359,6 +374,7 @@
 
   <div class="demo" id="demo">
     <div class="buhne">
+      <canvas class="doek" id="doek" aria-hidden="true"></canvas>
       <div class="toestel" id="toestel">
         <div class="scherm" aria-live="polite">
           <div class="laag aan" data-stap="0">
@@ -387,7 +403,10 @@
       <button class="kies" type="button" data-stap="2" aria-pressed="false">Tekenen</button>
       <button class="kies" type="button" data-stap="3" aria-pressed="false">Betaald</button>
     </div>
-    <button class="speel" type="button" id="speel" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Pauzeren</span></button>
+    <div class="demo-voet">
+      <button class="speel" type="button" id="speel" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Pauzeren</span></button>
+      <p class="wenk">Sleep om te draaien, tik voor de volgende stap.</p>
+    </div>
   </div>
 </div></header>
 
@@ -668,15 +687,17 @@
   const smal = matchMedia('(max-width: 599.98px)');
   const STAP_MS = 5600;
   let stap = 0, auto = !rustig, inBeeld = true, timer = 0;
-  const kantel = n => {
+  let drie = null;   // het 3D-model (js/toestel3d.js), zodra het er is; tot dan en zonder WebGL2 de CSS-telefoon
+  const kantel = (n, direct) => {
     // matchMedia in plaats van innerWidth: innerWidth forceerde bij het laden een volledige layout (F702 deel A).
-    const f = smal.matches ? .55 : 1;
-    toestel.style.transform = `rotateX(${KANTEL[n][0] * f}deg) rotateY(${KANTEL[n][1] * f}deg)`;
+    const f = smal.matches ? .55 : 1, x = KANTEL[n][0] * f, y = KANTEL[n][1] * f;
+    if (drie) drie.rust(x, y, direct); else toestel.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
   };
   const toon = n => {
     lagen.forEach((l, i) => { l.classList.toggle('terug', i < n); l.classList.toggle('aan', i === n); });
     kaartjes.forEach((k, i) => k.classList.toggle('aan', i === n));
     knoppen.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    if (drie) drie.stap(n);
     kantel(n);
     stap = n;
   };
@@ -700,6 +721,28 @@
     plan();
   }
   kantel(0);
+
+  /* ---------- 1b. De telefoon als 3D-model (F702-3D) ---------- */
+  // Slepen draait hem, een tik op het scherm gaat naar de volgende stap. De module onderaan de pagina roept
+  // fabe3d aan zodra hij geladen is. Mislukt het model of raakt de browser de tekencontext kwijt, dan gaat
+  // .gl eraf en staat de CSS-telefoon er weer.
+  const html = document.documentElement;
+  const zonder3d = () => { if (drie) drie.stop(); drie = null; html.classList.remove('gl'); kantel(stap); };
+  // Komt de module niet (oude browser, haperend netwerk), dan na vier tellen gewoon de CSS-telefoon.
+  const wacht3d = setTimeout(() => { if (!drie) html.classList.remove('gl'); }, 4000);
+  window.fabe3d = maak => {
+    clearTimeout(wacht3d);
+    if (drie) return;
+    try {
+      const doek = document.getElementById('doek');
+      doek.addEventListener('toestel3d-weg', zonder3d, { once: true });
+      html.classList.add('gl');
+      drie = maak({ doek, raak: toestel, beelden: lagen.map(l => l.querySelector('img')), rustig,
+        opTik: () => { toon((stap + 1) % 4); zetAuto(false); }, opSleep: () => zetAuto(false) });
+      drie.stap(stap, true); kantel(stap, true); drie.kom();
+      if (!rustig) setTimeout(() => drie && drie.wenk(), 2400);
+    } catch (e) { zonder3d(); }
+  };
 
   /* ---------- 4. Hoofdstukken: inhoudsopgave en vaste telefoon ---------- */
   const hfd = [...document.querySelectorAll('.hfd')];
@@ -807,6 +850,10 @@
     new IntersectionObserver(([e]) => band.classList.toggle('uit', !e.isIntersecting)).observe(band);
   }
 })();
+</script>
+<script type="module" onerror="document.documentElement.classList.remove('gl')">
+import { maak } from './js/toestel3d.js';
+if (window.fabe3d) window.fabe3d(maak);
 </script>
 </body>
 </html>

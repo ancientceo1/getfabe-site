@@ -144,8 +144,6 @@
   .gl #toestel::before{display:none}
   .gl #toestel img{pointer-events:none;-webkit-user-drag:none}
   .demo-voet{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}
-  .wenk{display:none;color:var(--dof);font-size:.88rem;line-height:1.45;text-align:center}
-  .gl .wenk{display:block}
   .scherm{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#222224}
   .laag{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(18px) scale(.98);transition:opacity .6s var(--ease-out),transform .9s var(--ease-out),visibility 0s linear .6s}
   .laag.terug{transform:translateX(-18px) scale(.98)}
@@ -181,6 +179,10 @@
   @media(max-width:480px){.stappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .speel{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;color:var(--zacht);font-size:.9rem}
   .speel svg{width:16px;height:16px}
+  /* De pauzeknop staat niet meer in beeld (tikken of slepen zet het doorlopen al stil); met het toetsenbord blijft hij bereikbaar. */
+  .demo-voet{min-height:0}
+  .demo-voet .speel{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;pointer-events:none}
+  .demo-voet .speel:focus-visible{opacity:1;pointer-events:auto}
 
   /* 3. Lopende band */
   .band{overflow:hidden;border-bottom:1px solid var(--lijn);padding:22px 0;background:#1a1918}
@@ -472,7 +474,6 @@
     </div>
     <div class="demo-voet">
       <button class="speel" type="button" id="speel" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Pauzeren</span></button>
-      <p class="wenk">Sleep om te draaien, tik voor de volgende stap.</p>
     </div>
   </div>
 </div></header>
@@ -610,7 +611,7 @@
     <div class="film-kader">
       <img id="film-poster" src="img/hero-b-poster.webp" width="600" height="800" loading="lazy" decoding="async" alt="Een factuur maken in de kelder, zonder bereik: FABE maakt hem toch, en synchroniseert boven.">
     </div>
-    <div class="film-knop"><span class="sr">Filmpje van 18 seconden, zonder geluid</span><button class="knop glas" type="button" id="film-pauze" hidden>Pauzeren</button></div>
+    <div class="film-knop"><span class="sr">Filmpje van 15 seconden, zonder geluid</span><button class="knop glas" type="button" id="film-pauze" hidden>Pauzeren</button></div>
   </div>
 </div></section>
 

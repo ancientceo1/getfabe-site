@@ -215,19 +215,16 @@
   @media(max-width:1100px){.keten{grid-template-columns:150px minmax(0,1fr)}.vast-tel{display:none}}
   @media(max-width:760px){.keten{grid-template-columns:1fr;gap:0;margin-top:32px}.inhoud{display:none}.hfd-tekst{grid-template-columns:1fr;gap:18px}}
 
-  /* 5. Kies je vak: papier */
-  #vak{background:var(--papier);color:var(--inkt);border-bottom:0}
-  #vak h2{color:var(--inkt)}
-  #vak .sec-lead{color:var(--inkt-zacht)}
+  /* 5. Kies je vak: donker zoals de rest van de pagina; alleen de vellen zelf zijn papier (keuze eigenaar 11/12). */
   .vak-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
   @media(max-width:960px){.vak-grid{grid-template-columns:1fr;gap:40px}}
   .vakken{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-  .vakken button{min-height:48px;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--inkt);background:var(--vel);border:1px solid #cfc6b3;box-shadow:0 2px 0 #d9d0bd;transition:transform .16s var(--ease-out)}
+  .vakken button{min-height:48px;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--tekst);background:linear-gradient(180deg,#2c2b28,#1e1d1b);border:1px solid #55514a;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 #0a0a09;transition:transform .16s var(--ease-out)}
   .vakken button:active{transform:translateY(1px)}
-  .vakken button[aria-selected="true"]{color:#f2efe9;background:linear-gradient(180deg,#34322d,#19191b);border-color:#19191b;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #000}
-  .vb-noot{color:var(--inkt-zacht);font-size:.92rem;margin-top:22px;max-width:52ch}
+  .vakken button[aria-selected="true"]{color:var(--op-goud);background:linear-gradient(180deg,var(--goud-1),var(--goud-2) 46%,var(--goud-3));border-color:#f4cf74;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #8a5f12,0 8px 20px rgba(233,179,67,.3)}
+  .vb-noot{color:var(--zacht);font-size:.92rem;margin-top:22px;max-width:52ch}
   .stapel{position:relative;padding:8px 6px 40px}
-  .vel{background:var(--vel);color:var(--inkt);border-radius:6px;box-shadow:0 2px 0 #d9d0bd,0 30px 60px rgba(60,45,15,.25)}
+  .vel{background:var(--vel);color:var(--inkt);border-radius:6px;box-shadow:0 2px 0 #d9d0bd,0 30px 60px rgba(0,0,0,.5)}
   .vel-werkbon{width:78%;padding:20px 22px 64px;transform:rotate(-3deg);font-size:.88rem}
   .vel-werkbon .vb-titel{font-weight:600;font-size:1rem;margin-top:6px}
   .vel-werkbon .vb-klant{color:var(--inkt-zacht)}
@@ -237,7 +234,7 @@
   .vel-werkbon svg{display:block;width:150px;height:auto;margin-top:6px}
   .vel-kop{font-family:var(--kop);font-weight:700;font-size:1.05rem}
   .status{display:inline-block;margin-top:6px;background:var(--success);color:#19191b;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px}
-  .vel-factuur{position:relative;z-index:2;margin-top:-52px;padding:28px;transform:rotate(-1.2deg);box-shadow:0 2px 0 #d9d0bd,0 50px 90px rgba(60,45,15,.36);font-size:.9rem}
+  .vel-factuur{position:relative;z-index:2;margin-top:-52px;padding:28px;transform:rotate(-1.2deg);box-shadow:0 2px 0 #d9d0bd,0 50px 90px rgba(0,0,0,.6);font-size:.9rem}
   .vel-bon{position:absolute;z-index:1;right:-18px;bottom:0;width:170px;height:190px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;transform:rotate(6deg);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--inkt-zacht)}
   .vel-bon b{color:var(--inkt)}
   @media(max-width:600px){.vel-factuur{padding:22px 18px}.vel-bon{right:-4px;width:150px}.vel-werkbon{width:88%}}
@@ -467,7 +464,7 @@
 
 <section id="vak"><div class="wrap vak-grid">
   <div>
-    <h2>Kies je vak. <span class="accent" style="color:#7a5410">De factuur die eruit komt.</span></h2>
+    <h2>Kies je vak. <span class="accent goudtekst">De factuur die eruit komt.</span></h2>
     <p class="sec-lead">Een voorbeeldklus en de factuur die eruit komt. Verzonnen namen en adressen, echte rekensom.</p>
     <div class="vakken" role="tablist" aria-label="Vakken" id="vakken"></div>
     <p class="vb-noot">Je eigen prijzen en omschrijvingen zet je één keer klaar in je sjablonen. Btw-verlegging en de Belgische tarieven zitten er ook in.</p>

@@ -752,9 +752,14 @@
     telLagen.forEach((l, i) => { l.classList.toggle('terug', i < n); l.classList.toggle('aan', i === n); });
   };
   if ('IntersectionObserver' in window) {
-    const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) kiesHfd(+e.target.dataset.hfd); }), { rootMargin: '-45% 0px -50% 0px' });
+    // De meetlijn ligt op 30% van het scherm: daar staat de kop van het hoofdstuk na een klik op de inhoudsopgave.
+    // (Op 45% viel de lijn na een klik soms al in het volgende hoofdstuk, en lichtte het verkeerde woord op.)
+    const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && performance.now() > vastTot) kiesHfd(+e.target.dataset.hfd); }), { rootMargin: '-30% 0px -65% 0px' });
     hfd.forEach(h => ho.observe(h));
   }
+  // Een klik kiest het hoofdstuk meteen en houdt die keuze vast tot het scrollen klaar is.
+  let vastTot = 0;
+  inhoud.forEach((a, i) => a.addEventListener('click', () => { vastTot = performance.now() + 1200; kiesHfd(i); }));
 
   /* ---------- 5. Kies je vak ---------- */
   const lijst = document.getElementById('vakken');

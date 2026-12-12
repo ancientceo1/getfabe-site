@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  De vijf pagina's van getfabe.com, in EXACT dezelfde vorm als de canonicals
+  De pagina's van getfabe.com (vijf Nederlandse plus de Franse en Engelse homepage), in EXACT dezelfde vorm als de canonicals
   in de HTML: de homepage als "/", de rest met ".html".
 
   Dat is geen smaak. GitHub Pages serveert elke pagina op twee adressen (met en
@@ -15,6 +15,8 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://getfabe.com/</loc></url>
+  <url><loc>https://getfabe.com/fr/</loc></url>
+  <url><loc>https://getfabe.com/en/</loc></url>
   <url><loc>https://getfabe.com/privacy.html</loc></url>
   <url><loc>https://getfabe.com/voorwaarden.html</loc></url>
   <url><loc>https://getfabe.com/account-verwijderen.html</loc></url>

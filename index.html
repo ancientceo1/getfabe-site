@@ -24,6 +24,8 @@
 <meta property="og:image:alt" content="FABE: Klussen, offertes en facturen op je telefoon. Ook zonder bereik. Met het scherm Vandaag van de app.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="nl" href="https://getfabe.com/">
+<link rel="alternate" hreflang="fr" href="https://getfabe.com/fr/">
+<link rel="alternate" hreflang="en" href="https://getfabe.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://getfabe.com/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icoon-192.png">
@@ -93,6 +95,12 @@
   .nav-links a{color:var(--zacht);display:inline-flex;align-items:center;min-height:48px;padding:0 12px}
   @media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--tekst);text-decoration:none}}
   @media(max-width:760px){.nav-links a:not([href="#prijs"]){display:none}}
+  /* Taalkeuze: NL, FR, EN. Op een smal scherm maakt de link naar de prijs plaats en staat alleen de andere taal er. */
+  .taal{display:flex;margin:0 6px 0 2px;font-size:.8rem;font-weight:600;letter-spacing:.02em}
+  .taal a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:48px;color:var(--dof)}
+  .taal a[aria-current]{color:var(--tekst)}
+  @media (hover:hover) and (pointer:fine){.taal a:hover{color:var(--tekst);text-decoration:none}}
+  @media(max-width:480px){.nav-links{display:none}.taal{margin-left:auto}.taal a[aria-current]{display:none}}
   .nav-in .knop{min-height:48px;padding:10px 18px;font-size:16px;white-space:nowrap}
 
   /* 1. Hero */
@@ -421,6 +429,7 @@
   <div class="nav-links">
     <a href="#zo-werkt-het">Zo werkt het</a><a href="#vak">Per vak</a><a href="#functies">Functies</a><a href="#prijs">Prijs</a><a href="#faq">Vragen</a>
   </div>
+  <div class="taal" role="group" aria-label="Taal"><a href="/" lang="nl" hreflang="nl" aria-current="true" title="Nederlands">NL</a><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a><a href="/en/" lang="en" hreflang="en" title="English">EN</a></div>
   <a class="knop goud" href="#meedoen">Meedoen</a>
 </div></nav>
 
